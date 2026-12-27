@@ -1,0 +1,165 @@
+@prefix pfe:     <http://esi.ma/ontologie/pfe#> .
+@prefix owl:     <http://www.w3.org/2002/07/owl#> .
+@prefix rdf:     <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix foaf:    <http://xmlns.com/foaf/0.1/> .
+
+# =====================================================================
+#  Ontologie des mémoires et PFE de l'école (ESI)
+#  Niveau RDFS : hiérarchies, domain, range
+#  Niveau OWL  : disjonctions, inverses, transitivité, cardinalités,
+#                classes définies, chaînes de propriétés
+# =====================================================================
+
+<http://esi.ma/ontologie/pfe> a owl:Ontology ;
+    rdfs:label "Ontologie des mémoires et PFE de l'ESI"@fr ;
+    rdfs:comment "Modélise les rapports de PFE, leurs auteurs, encadrants, organisations d'accueil, mots-clés et domaines."@fr ;
+    owl:versionInfo "1.0" .
+
+# ---------------------------------------------------------------------
+#  1. CLASSES (RDFS : rdfs:subClassOf)
+# ---------------------------------------------------------------------
+pfe:Document a owl:Class ; rdfs:label "Document"@fr .
+pfe:Memoire a owl:Class ; rdfs:subClassOf pfe:Document ; rdfs:label "Mémoire"@fr .
+pfe:RapportPFE a owl:Class ; rdfs:subClassOf pfe:Memoire ;
+    rdfs:label "Rapport de PFE"@fr ;
+    rdfs:comment "Rapport de projet de fin d'études (3e année du cycle ingénieur)."@fr .
+
+pfe:Personne a owl:Class ; rdfs:label "Personne"@fr ; rdfs:subClassOf foaf:Person .
+pfe:Ingenieur a owl:Class ; rdfs:subClassOf pfe:Personne ; rdfs:label "Ingénieur (auteur)"@fr .
+pfe:Encadrant a owl:Class ; rdfs:subClassOf pfe:Personne ; rdfs:label "Encadrant"@fr .
+pfe:EncadrantPedagogique a owl:Class ; rdfs:subClassOf pfe:Encadrant ; rdfs:label "Encadrant pédagogique"@fr .
+pfe:EncadrantExterne a owl:Class ; rdfs:subClassOf pfe:Encadrant ; rdfs:label "Encadrant externe"@fr .
+
+pfe:Organisation a owl:Class ; rdfs:label "Organisation"@fr .
+pfe:Entreprise a owl:Class ; rdfs:subClassOf pfe:Organisation ; rdfs:label "Entreprise"@fr .
+pfe:EtablissementEnseignement a owl:Class ; rdfs:subClassOf pfe:Organisation ;
+    rdfs:label "Établissement d'enseignement"@fr .
+
+pfe:Domaine a owl:Class ; rdfs:label "Domaine"@fr .
+pfe:MotCle a owl:Class ; rdfs:label "Mot-clé"@fr .
+pfe:Promotion a owl:Class ; rdfs:label "Promotion"@fr .
+
+# ---------------------------------------------------------------------
+#  2. DISJONCTIONS (OWL)
+# ---------------------------------------------------------------------
+[] a owl:AllDisjointClasses ;
+   owl:members ( pfe:Document pfe:Personne pfe:Organisation pfe:Domaine pfe:MotCle pfe:Promotion ) .
+
+pfe:Ingenieur owl:disjointWith pfe:Encadrant .
+
+# ---------------------------------------------------------------------
+#  3. PROPRIÉTÉS D'OBJET (domain / range = RDFS ; inverse, transitive = OWL)
+# ---------------------------------------------------------------------
+pfe:redigePar a owl:ObjectProperty ;
+    rdfs:label "rédigé par"@fr ; rdfs:domain pfe:Memoire ; rdfs:range pfe:Ingenieur ;
+    owl:inverseOf pfe:aRedige .
+pfe:aRedige a owl:ObjectProperty ; rdfs:label "a rédigé"@fr .
+
+pfe:encadrePar a owl:ObjectProperty ;
+    rdfs:label "encadré par"@fr ; rdfs:domain pfe:Memoire ; rdfs:range pfe:Encadrant ;
+    owl:inverseOf pfe:encadre .
+pfe:encadre a owl:ObjectProperty ; rdfs:label "encadre"@fr .
+
+pfe:encadrePedagogiquePar a owl:ObjectProperty ;
+    rdfs:subPropertyOf pfe:encadrePar ; rdfs:range pfe:EncadrantPedagogique ;
+    rdfs:label "encadré pédagogiquement par"@fr .
+pfe:encadreExternePar a owl:ObjectProperty ;
+    rdfs:subPropertyOf pfe:encadrePar ; rdfs:range pfe:EncadrantExterne ;
+    rdfs:label "encadré (externe) par"@fr .
+
+pfe:realiseChez a owl:ObjectProperty ;
+    rdfs:label "réalisé chez"@fr ; rdfs:domain pfe:Memoire ; rdfs:range pfe:Organisation ;
+    owl:inverseOf pfe:accueille .
+pfe:accueille a owl:ObjectProperty ; rdfs:label "accueille"@fr .
+
+pfe:aPourMotCle a owl:ObjectProperty ;
+    rdfs:label "a pour mot-clé"@fr ; rdfs:domain pfe:Memoire ; rdfs:range pfe:MotCle .
+
+pfe:indiqueDomaine a owl:ObjectProperty ;
+    rdfs:label "indique le domaine"@fr ; rdfs:domain pfe:MotCle ; rdfs:range pfe:Domaine .
+
+pfe:sousDomaineDe a owl:ObjectProperty , owl:TransitiveProperty ;
+    rdfs:label "sous-domaine de"@fr ; rdfs:domain pfe:Domaine ; rdfs:range pfe:Domaine .
+
+# Un rapport appartient à un domaine :
+#  (a) directement, ou via un de ses mots-clés  (chaîne 1)
+#  (b) à tous les domaines parents du domaine   (chaîne 2)
+pfe:appartientAuDomaine a owl:ObjectProperty ;
+    rdfs:label "appartient au domaine"@fr ; rdfs:domain pfe:Memoire ; rdfs:range pfe:Domaine ;
+    owl:propertyChainAxiom ( pfe:aPourMotCle pfe:indiqueDomaine ) ,
+                           ( pfe:appartientAuDomaine pfe:sousDomaineDe ) .
+
+pfe:appartientAPromotion a owl:ObjectProperty ;
+    rdfs:label "appartient à la promotion"@fr ; rdfs:domain pfe:Memoire ; rdfs:range pfe:Promotion .
+
+# ---------------------------------------------------------------------
+#  4. PROPRIÉTÉS DE DONNÉES
+# ---------------------------------------------------------------------
+pfe:titre a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:subPropertyOf dcterms:title ; rdfs:domain pfe:Memoire ; rdfs:range xsd:string ;
+    rdfs:label "titre"@fr .
+pfe:resume a owl:DatatypeProperty ; rdfs:domain pfe:Memoire ; rdfs:range xsd:string ; rdfs:label "résumé"@fr .
+pfe:langue a owl:DatatypeProperty ; rdfs:domain pfe:Memoire ; rdfs:range xsd:string ; rdfs:label "langue"@fr .
+pfe:anneeCycle a owl:DatatypeProperty ; rdfs:domain pfe:Memoire ; rdfs:range xsd:integer ;
+    rdfs:label "année du cycle"@fr .
+pfe:anneePromotion a owl:DatatypeProperty ; rdfs:domain pfe:Promotion ; rdfs:range xsd:gYear ;
+    rdfs:label "année de promotion"@fr .
+pfe:nbPages a owl:DatatypeProperty ; rdfs:domain pfe:Memoire ; rdfs:range xsd:integer ; rdfs:label "nombre de pages"@fr .
+pfe:urlFiche a owl:DatatypeProperty ; rdfs:domain pfe:Memoire ; rdfs:range xsd:anyURI ; rdfs:label "URL de la fiche"@fr .
+pfe:urlPDF a owl:DatatypeProperty ; rdfs:domain pfe:Memoire ; rdfs:range xsd:anyURI ; rdfs:label "URL du PDF"@fr .
+pfe:nomComplet a owl:DatatypeProperty ; rdfs:subPropertyOf foaf:name ;
+    rdfs:domain pfe:Personne ; rdfs:range xsd:string ; rdfs:label "nom complet"@fr .
+
+# ---------------------------------------------------------------------
+#  5. RESTRICTIONS DE CARDINALITÉ (OWL)
+#     redigePar est une propriété « simple » : elle peut porter une cardinalité.
+# ---------------------------------------------------------------------
+pfe:RapportPFE rdfs:subClassOf
+    [ a owl:Restriction ; owl:onProperty pfe:redigePar ; owl:cardinality "1"^^xsd:nonNegativeInteger ] ,
+    [ a owl:Restriction ; owl:onProperty pfe:realiseChez ; owl:minCardinality "1"^^xsd:nonNegativeInteger ] .
+
+# ---------------------------------------------------------------------
+#  6. CLASSES DÉFINIES (équivalences OWL, classées automatiquement par le raisonneur)
+# ---------------------------------------------------------------------
+# Un rapport relevant (même indirectement) du domaine IA
+pfe:RapportIA a owl:Class ;
+    rdfs:label "Rapport en intelligence artificielle"@fr ;
+    owl:equivalentClass [ a owl:Class ; owl:intersectionOf (
+        pfe:RapportPFE
+        [ a owl:Restriction ; owl:onProperty pfe:appartientAuDomaine ; owl:hasValue pfe:Dom_IA ]
+    ) ] .
+
+pfe:RapportDataScience a owl:Class ;
+    rdfs:label "Rapport en science des données"@fr ;
+    owl:equivalentClass [ a owl:Class ; owl:intersectionOf (
+        pfe:RapportPFE
+        [ a owl:Restriction ; owl:onProperty pfe:appartientAuDomaine ; owl:hasValue pfe:Dom_DataScience ]
+    ) ] .
+
+# Une organisation qui accueille au moins un mémoire
+pfe:OrganisationAccueil a owl:Class ;
+    rdfs:label "Organisation d'accueil"@fr ;
+    owl:equivalentClass [ a owl:Class ; owl:intersectionOf (
+        pfe:Organisation
+        [ a owl:Restriction ; owl:onProperty pfe:accueille ; owl:someValuesFrom pfe:Memoire ]
+    ) ] .
+
+# ---------------------------------------------------------------------
+#  7. TAXONOMIE DES DOMAINES (individus nommés, reliés par sousDomaineDe)
+# ---------------------------------------------------------------------
+pfe:Dom_IA                a pfe:Domaine ; rdfs:label "Intelligence artificielle"@fr .
+pfe:Dom_ML                a pfe:Domaine ; rdfs:label "Machine Learning"@fr ; pfe:sousDomaineDe pfe:Dom_IA .
+pfe:Dom_DL                a pfe:Domaine ; rdfs:label "Deep Learning"@fr ; pfe:sousDomaineDe pfe:Dom_ML .
+pfe:Dom_NLP               a pfe:Domaine ; rdfs:label "Traitement du langage naturel"@fr ; pfe:sousDomaineDe pfe:Dom_IA .
+pfe:Dom_Vision            a pfe:Domaine ; rdfs:label "Vision par ordinateur"@fr ; pfe:sousDomaineDe pfe:Dom_IA .
+pfe:Dom_DataScience       a pfe:Domaine ; rdfs:label "Science des données"@fr .
+pfe:Dom_BI                a pfe:Domaine ; rdfs:label "Business Intelligence"@fr ; pfe:sousDomaineDe pfe:Dom_DataScience .
+pfe:Dom_GenieLogiciel     a pfe:Domaine ; rdfs:label "Génie logiciel"@fr .
+pfe:Dom_Web               a pfe:Domaine ; rdfs:label "Développement web"@fr ; pfe:sousDomaineDe pfe:Dom_GenieLogiciel .
+pfe:Dom_Mobile            a pfe:Domaine ; rdfs:label "Développement mobile"@fr ; pfe:sousDomaineDe pfe:Dom_GenieLogiciel .
+pfe:Dom_DevOps            a pfe:Domaine ; rdfs:label "DevOps"@fr ; pfe:sousDomaineDe pfe:Dom_GenieLogiciel .
+pfe:Dom_Cloud             a pfe:Domaine ; rdfs:label "Cloud computing"@fr .
+pfe:Dom_Securite          a pfe:Domaine ; rdfs:label "Sécurité informatique"@fr .

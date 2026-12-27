@@ -1,0 +1,108 @@
+# Requêtes SPARQL pour la base de connaissances PFE de l'ESI
+# Chaque requête commence par une ligne « # ==== titre » (lue par build_kb.py --queries).
+# Les requêtes 3, 4 et 5 nécessitent le raisonnement (--reason).
+
+# ==== Q1 - Nombre de rapports par organisation d'accueil (GROUP BY / COUNT)
+PREFIX pfe: <http://esi.ma/ontologie/pfe#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+SELECT ?organisation (COUNT(?r) AS ?nb)
+WHERE {
+  ?r a pfe:RapportPFE ; pfe:realiseChez ?o .
+  ?o rdfs:label ?organisation .
+}
+GROUP BY ?organisation
+ORDER BY DESC(?nb) ?organisation
+
+# ==== Q2 - Rapports avec auteur, organisation et promotion (jointures + OPTIONAL)
+PREFIX pfe: <http://esi.ma/ontologie/pfe#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+SELECT ?titre ?auteur ?organisation ?annee
+WHERE {
+  ?r a pfe:RapportPFE ; pfe:titre ?titre ; pfe:redigePar ?a .
+  ?a pfe:nomComplet ?auteur .
+  OPTIONAL { ?r pfe:realiseChez ?o . ?o rdfs:label ?organisation }
+  OPTIONAL { ?r pfe:appartientAPromotion ?p . ?p pfe:anneePromotion ?annee }
+}
+ORDER BY ?annee ?titre
+
+# ==== Q3 - [inférence] Rapports par domaine, y compris domaines parents (chaîne + transitivité)
+PREFIX pfe: <http://esi.ma/ontologie/pfe#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+SELECT ?domaine (COUNT(DISTINCT ?r) AS ?nb)
+WHERE {
+  ?r a pfe:RapportPFE ; pfe:appartientAuDomaine ?d .
+  ?d rdfs:label ?domaine .
+}
+GROUP BY ?domaine
+ORDER BY DESC(?nb)
+
+# ==== Q4 - [inférence] Rapports de la classe définie RapportIA (jamais déclarés comme tels)
+PREFIX pfe: <http://esi.ma/ontologie/pfe#>
+SELECT ?titre
+WHERE { ?r a pfe:RapportIA ; pfe:titre ?titre . }
+ORDER BY ?titre
+
+# ==== Q5 - [inférence] Organisations d'accueil et ce qu'elles accueillent (propriété inverse)
+PREFIX pfe: <http://esi.ma/ontologie/pfe#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+SELECT ?organisation (COUNT(?m) AS ?nb)
+WHERE {
+  ?o a pfe:OrganisationAccueil ; rdfs:label ?organisation ; pfe:accueille ?m .
+}
+GROUP BY ?organisation
+ORDER BY DESC(?nb)
+
+# ==== Q6 - Mots-clés les plus fréquents (top 10)
+PREFIX pfe: <http://esi.ma/ontologie/pfe#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+SELECT ?motcle (COUNT(?r) AS ?nb)
+WHERE { ?r pfe:aPourMotCle ?m . ?m rdfs:label ?motcle . }
+GROUP BY ?motcle
+ORDER BY DESC(?nb)
+LIMIT 10
+
+# ==== Q7 - Recherche plein texte dans titres et résumés (FILTER + REGEX)
+PREFIX pfe: <http://esi.ma/ontologie/pfe#>
+SELECT ?titre
+WHERE {
+  ?r pfe:titre ?titre .
+  OPTIONAL { ?r pfe:resume ?res }
+  FILTER( REGEX(?titre, "fraud|ontolog|nlp|natural language", "i") || REGEX(COALESCE(?res, ""), "fraud|ontolog|nlp|natural language", "i") )
+}
+
+# ==== Q8 - Encadrants et nombre de rapports encadrés (nécessite --encadrants)
+PREFIX pfe: <http://esi.ma/ontologie/pfe#>
+SELECT ?encadrant (COUNT(?r) AS ?nb)
+WHERE { ?r pfe:encadrePar ?e . ?e pfe:nomComplet ?encadrant . }
+GROUP BY ?encadrant
+ORDER BY DESC(?nb)
+
+# ==== Q9 - Rapports sans encadrant connu (FILTER NOT EXISTS)
+PREFIX pfe: <http://esi.ma/ontologie/pfe#>
+SELECT ?titre
+WHERE {
+  ?r a pfe:RapportPFE ; pfe:titre ?titre .
+  FILTER NOT EXISTS { ?r pfe:encadrePar ?e }
+}
+ORDER BY ?titre
+
+# ==== Q10 - ASK : existe-t-il un rapport en NLP réalisé chez une organisation contenant « Lear » ?
+PREFIX pfe: <http://esi.ma/ontologie/pfe#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+ASK {
+  ?r pfe:appartientAuDomaine pfe:Dom_NLP ; pfe:realiseChez ?o .
+  ?o rdfs:label ?l .
+  FILTER CONTAINS(LCASE(?l), "lear")
+}
+
+# ==== Q11 - CONSTRUCT : graphe simplifié auteur -> organisation
+PREFIX pfe: <http://esi.ma/ontologie/pfe#>
+PREFIX ex: <http://esi.ma/vue#>
+CONSTRUCT { ?a ex:travailleChez ?o }
+WHERE { ?r pfe:redigePar ?a ; pfe:realiseChez ?o . }
+
+# ==== Q12 - Moyenne de pages des rapports par langue (AVG, nécessite les PDF téléchargés)
+PREFIX pfe: <http://esi.ma/ontologie/pfe#>
+SELECT ?langue (COUNT(?r) AS ?nb) (AVG(?p) AS ?pages_moyennes)
+WHERE { ?r pfe:langue ?langue ; pfe:nbPages ?p . }
+GROUP BY ?langue
