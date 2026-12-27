@@ -1,0 +1,1825 @@
+@prefix d: <http://esi.ma/donnees/pfe#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix pfe: <http://esi.ma/ontologie/pfe#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+d:rapport_06fa344d58c94869a9378460978ffd50 a pfe:RapportPFE ;
+    rdfs:label "Vers un système Smart CRM d’analyse prédictive pour la création d’une vision 360 des clients de Safar Flyer : conception et mise en œuvre d’un système de scoring utilisant les algorithmes du Machine Learning" ;
+    pfe:aPourMotCle d:mc_churn,
+        d:mc_kpis,
+        d:mc_loyalty,
+        d:mc_machine-learning,
+        d:mc_rfm-segmentation,
+        d:mc_safar-flyer,
+        d:mc_scoring ;
+    pfe:anneeCycle 3 ;
+    pfe:appartientAPromotion d:promo_2019 ;
+    pfe:langue "French" ;
+    pfe:realiseChez d:org_royal-air-maroc ;
+    pfe:redigePar d:ing_doha-raissouni ;
+    pfe:resume "# Customer loyalty is one of the main concerns handled by relationship marketing services, so for ROYAL AIR MOROCCO as a service company, its ultimate goal is to have how to retain its customers and especially customers who travel often and which contribute to the continuous increase of turnover. In this fact, ROYAL AIR MAROC needs to have a complete vision of its Safar Flyer customers in order to carry out more targeted marketing actions for the loyalties. It is in this perspective that the end-of-study project that we developed within the ROYAL AIR MAROC was set up and which had as its objective: the 360 vision of the client Safar Flyer, in fact 6 sub- objectives served as a framework in this perspective which are : ➢ Have a culture in marketing and aerial field. ➢ Identify data sources and combinations. ➢ Define the KPIs and computed ones to have meaningful information. ➢ Used the machine learning to predict the churn score. ➢ Calculate the value of the customer’s life. ➢ Create a scoring system based on KPIs, churn, customer value, and RFM segmentation for 360 vision. In this fact, we have adopted three methods of collating data and information : the documentary method that allowed us to search, identify and find separate documents related to our research topic, the Inquiry to fully understand the need through the interaction with the professionals of the field and the benchmarking to compare the used tools thus to know which is the most relevant solution to answer the needs in an optimal way. In this regard, we adopted an agile method that allowed my tutor to focus on the result. Indeed, the adoption of this method allowed us to meet the challenges of design and implementation." ;
+    pfe:titre "Vers un système Smart CRM d’analyse prédictive pour la création d’une vision 360 des clients de Safar Flyer : conception et mise en œuvre d’un système de scoring utilisant les algorithmes du Machine Learning" ;
+    pfe:urlFiche "https://esihub.net/reports/vers-un-syst%C3%A8me-smart-crm-danalyse-pr%C3%A9dictive-pou-06fa344d58c94869a9378460978ffd50/"^^xsd:anyURI ;
+    pfe:urlPDF "https://drive.google.com/file/d/1bCJbtjzHDpyKVq0bDWAUMwGNUcTADJal/view"^^xsd:anyURI .
+
+d:rapport_0e43c30769df422cb6ecc6bab36d3db2 a pfe:RapportPFE ;
+    rdfs:label "Conception d'une plateforme d'optimisation des ventes pharmaceutiques" ;
+    pfe:aPourMotCle d:mc_deep-learning,
+        d:mc_machine-learning,
+        d:mc_object-recognition,
+        d:mc_python,
+        d:mc_yolo ;
+    pfe:anneeCycle 3 ;
+    pfe:langue "French" ;
+    pfe:realiseChez d:org_hds-systems ;
+    pfe:redigePar d:ing_khaoula-alaoui-belghiti ;
+    pfe:resume "# The Moroccan pharmaceutical industry is a growth pole because of the technologies it has acquired, there techniques ares recognized by international bodies, and the performance it achieves both in terms of the quantities produced and the quality of medicines. This growth was more and more remarkable with the emergence of the Covid19 pandemic and the needs associated with drug purchases. Our entire project is part of a global project integrating several Moroccan client pharmacies to integrate a sales optimization platform, our component aims to create an easy-to-use web application that runs in an environment of deployment to run the drug detection model. Due to the complexity of the project and due to time constraints, we were unable to integrate the detection results into the overall sales management platform. We focus on real-time detection of products presented on a webcam at local pharmacies and keeping detected sales histories for the ultimate possibility of generating sales reports aid customer decision making. To do this, after an image processing used for training the model, we use a python framework to deploy and integrate the model into a web application. To offer the optimal solution with which we will work to achieve the realization of the project, we first went through a needs study to properly determine the expectations and needs of the customers vis-à-vis the final application. After that we were able to develop a general design of the detection solution as well as for each stage of the model first and the web application thereafter, through which the project will be carried out." ;
+    pfe:titre "Conception d'une plateforme d'optimisation des ventes pharmaceutiques" ;
+    pfe:urlFiche "https://esihub.net/reports/conception-dune-plateforme-doptimisation-des-ven-0e43c30769df422cb6ecc6bab36d3db2/"^^xsd:anyURI ;
+    pfe:urlPDF "https://drive.google.com/file/d/1Udc-UTDqVyMcHTIIRxC9FFmQtA-gwqfa/view"^^xsd:anyURI .
+
+d:rapport_1e870e168c014435b989aa32b2740e89 a pfe:RapportPFE ;
+    rdfs:label "Elaboration d’un système pour le monitoring et la prédiction de la consommation électrique avec les méthodes Machine Learning et Deep Learning." ;
+    pfe:aPourMotCle d:mc_deep-learning,
+        d:mc_hybrid-models,
+        d:mc_machine,
+        d:mc_monitoring-system,
+        d:mc_power-consumption ;
+    pfe:anneeCycle 3 ;
+    pfe:appartientAPromotion d:promo_2019 ;
+    pfe:langue "French" ;
+    pfe:realiseChez d:org_syntechnologie ;
+    pfe:redigePar d:ing_asmae-el-aouyed ;
+    pfe:resume "# Electrical energy is a very important factor for the evolution of Morocco, hence the interest of monitoring systems for controlling electricity consumption. This concept remains new in Moroccan companies, this framework is a part of our project of graduation studies, done within the company “Syntechnology”, with the aim of designing and implementing a system of supervision which is based on monitoring and forecasting of electricity consumption. During this internship we identified the following objectives: ü Diagnose existing, identify the need of society. ü Model a monitoring system for monitoring and predicting the consumption of electrical energy. ü Implement a monitoring system. To achieve this work, we first began by clarifying the needs of society at the end of the system for the monitoring and the prediction of the electricity consumption, then we proceeded to its conception and its implementation. To improve the performance of the prediction we have developed a benchmark between several models of the Learning machine, time series and deep learning, we have created hybrid models such as Arima-SVR, ANFIS. The results of the evaluation show that the ANFIS model exceeds all the models developed which makes it the best model of our study. The system we propose contains a billing module which is based on tariffs of the ranges specified by the admin. It also contains a module for forecasting electricity consumption. The implementation of the system was done with the Python language for the Application Backend and Html -CSS for the interfaces, the Plotly library for the visualization of Machine Learning and Deep Learning data and models, and the hybrid models for the forecast of electricity consumption." ;
+    pfe:titre "Elaboration d’un système pour le monitoring et la prédiction de la consommation électrique avec les méthodes Machine Learning et Deep Learning." ;
+    pfe:urlFiche "https://esihub.net/reports/elaboration-dun-syst%C3%A8me-pour-le-monitoring-et-la--1e870e168c014435b989aa32b2740e89/"^^xsd:anyURI ;
+    pfe:urlPDF "https://drive.google.com/file/d/1h4_sDRUo2Fv2WizJUMmehr3agWe6OzOs/view"^^xsd:anyURI .
+
+d:rapport_21a5e9a3e6dc41e3b045fb9e093c66f7 a pfe:RapportPFE ;
+    rdfs:label "Développement et amélioration de l'interface utilisateur en langage naturel : Solution élaborée pour la conversion du langage naturel en langage de requête." ;
+    pfe:aPourMotCle d:mc_machine-learning,
+        d:mc_natural,
+        d:mc_natural-language-interface,
+        d:mc_nlp,
+        d:mc_ontology,
+        d:mc_pgql ;
+    pfe:anneeCycle 3 ;
+    pfe:appartientAPromotion d:promo_2020 ;
+    pfe:langue "French" ;
+    pfe:realiseChez d:org_oracle-labs ;
+    pfe:redigePar d:ing_mohamed-zouhaoui ;
+    pfe:resume "# This document is the result of a study project work that took place at Oracle Labs on the conversion of natural language queries to PGQL queries. The objective of this project is to improve the interface by solving the various sources of malfunctions and errors as well as the implementation of new functionalities. This project aims at improving the interface to convert natural language queries to QLMP queries. The study also adopted SpaCy; a library for automatic natural language processing, as well as various libraries for data storage, ontology creation and date management. Before carrying out this project, we considered it useful to conduct a study of the previous researches on the same subject and then state the functional requirements in order to define the objectives to be achieved. Then, we inquired about the different technologies and techniques to reach the proposed solution. The last step presents the realization of the different steps of the design, starting with the extraction of the concepts to be used to create the path corresponding to the query, then the creation of the different possible paths based on the obtained concepts and ontology. Finally, the analytical study allows choosing the optimal path, which is converted into an intermediate query that is used to make the links between the path and the PGQL query obtained by the interface. Keywords: NLP, Machine Learning, Natural Language Interface, Ontology, PGQL, Natural Language Conversion to PGQL" ;
+    pfe:titre "Développement et amélioration de l'interface utilisateur en langage naturel : Solution élaborée pour la conversion du langage naturel en langage de requête." ;
+    pfe:urlFiche "https://esihub.net/reports/d%C3%A9veloppement-et-am%C3%A9lioration-de-linterface-utili-21a5e9a3e6dc41e3b045fb9e093c66f7/"^^xsd:anyURI ;
+    pfe:urlPDF "https://drive.google.com/file/d/1-sjRT64XVKQ-i0IRb33qOWJfV-MaXnz-/view"^^xsd:anyURI .
+
+d:rapport_23f3727c0b4a4bf19836674a88a1fe36 a pfe:RapportPFE ;
+    rdfs:label "Mise en place d’une solution Machine Learning pour la maintenance prédictive dans l’industrie 4.0." ;
+    pfe:aPourMotCle d:mc_analysis-algorithm,
+        d:mc_data,
+        d:mc_industry-4-0,
+        d:mc_machine-learning,
+        d:mc_predective-maintenance ;
+    pfe:anneeCycle 3 ;
+    pfe:appartientAPromotion d:promo_2021 ;
+    pfe:langue "French" ;
+    pfe:realiseChez d:org_amee-agence-marocaine-pour-lefficacite-energetique ;
+    pfe:redigePar d:ing_fatima-ezzahra-assanfe ;
+    pfe:resume "# The growing amount of data accessible in nearly every sector necessitates the use of algorithms for automated data analysis. This requirement is underlined in predictive maintenance, where the ultimate goal is to forecast hardware component failures by continually monitoring their state in order to schedule maintenance activities ahead of time. These observations, which are often in the form of time series and event logs, are created by monitoring systems and cover the lifespan of the respective components. The major difficulty of data driven predictive maintenance is analyzing this history of observation in order to create predictive models. Machine Learning has grown common in this field since it allows for the extraction of information from a multitude of data sources with minimal human interaction. The objective of this project is the realization of a Machine Learning solution for predictive maintenance in industry 4.0. This project is divided into 3 parts. First, we started with a presentation of AMEE, the host organization. Then, we presented the methodologies and algorithms of Machine Learning using a documentary approach based on scholarly articles on the same subject. Finally, we started the realization of the predictive solution using the Machine Learning algorithms. Keywords : Data, Machine Learning, Predective Maintenance, Industry 4.0, Analysis algorithm, Predictive Model, Data preparation, Algorithmic model." ;
+    pfe:titre "Mise en place d’une solution Machine Learning pour la maintenance prédictive dans l’industrie 4.0." ;
+    pfe:urlFiche "https://esihub.net/reports/mise-en-place-dune-solution-machine-learning-pour-23f3727c0b4a4bf19836674a88a1fe36/"^^xsd:anyURI ;
+    pfe:urlPDF "https://drive.google.com/file/d/18CQ9rIXzoc4HAJbZr2m5Lp1-fZgn6G0H/view"^^xsd:anyURI .
+
+d:rapport_2450290d8c1442679c457d520c87c321 a pfe:RapportPFE ;
+    rdfs:label "Réalisation d’une solution décisionnelle et prédictive de l'offre de soins et de l’épidémiologie au sein du Ministère de la Santé." ;
+    pfe:aPourMotCle d:mc_data,
+        d:mc_decision,
+        d:mc_epidemiology,
+        d:mc_health-care,
+        d:mc_ministry-of-health,
+        d:mc_sql-server ;
+    pfe:anneeCycle 3 ;
+    pfe:appartientAPromotion d:promo_2018 ;
+    pfe:appartientAuDomaine pfe:Dom_BI,
+        pfe:Dom_DataScience ;
+    pfe:langue "French" ;
+    pfe:realiseChez d:org_ministere-de-la-sante ;
+    pfe:redigePar d:ing_mohammed-oualouane ;
+    pfe:resume "# This dissertation is the result of our graduation project at the School of Information Sciences, conducted within the Planning and Studies Division of the Ministry of Health, to obtain the title of Engineer in Data and Knowledge. During the four months dedicated to this opportunity, this project aims to set up a decision-making solution that helps to monitor the health care and epidemics at the national level. In this regard, dashboards and reports have been developed that will enable the statisticians of the Division to manage and manipulate data on care provision and epidemics. The realization of our project is supported using the Microsoft BI suite, through SQL Server for the creation of the data warehouse, the integration of data with Visual Studio and Power BI for Reporting. The final goal of the work is therefore a decision-making solution, which allows its users, according to their profiles, to access the information synthesized all available data, by consulting the reports made available to them. Key words: Ministry of Health, Health care, Epidemiology, Decision, Data, SQL Server, Reporting and dashboards." ;
+    pfe:titre "Réalisation d’une solution décisionnelle et prédictive de l'offre de soins et de l’épidémiologie au sein du Ministère de la Santé." ;
+    pfe:urlFiche "https://esihub.net/reports/r%C3%A9alisation-dune-solution-d%C3%A9cisionnelle-et-pr%C3%A9dic-2450290d8c1442679c457d520c87c321/"^^xsd:anyURI ;
+    pfe:urlPDF "https://drive.google.com/file/d/1hYUX06uIl1Qol2dpDPjRJNSEvCdauuxL/view"^^xsd:anyURI .
+
+d:rapport_24d57ba5f9224f179afdb81cd550d1a9 a pfe:RapportPFE ;
+    rdfs:label "Elaboration d’un système pour le monitoring et la prédiction de la consommation électrique avec les méthodes Machine Learning et Deep Learning." ;
+    pfe:anneeCycle 3 ;
+    pfe:appartientAuDomaine pfe:Dom_DL,
+        pfe:Dom_ML ;
+    pfe:langue "French" ;
+    pfe:realiseChez d:org_syntechnologie ;
+    pfe:redigePar d:ing_asmae-el-aouyed ;
+    pfe:resume "# ↑" ;
+    pfe:titre "Elaboration d’un système pour le monitoring et la prédiction de la consommation électrique avec les méthodes Machine Learning et Deep Learning." ;
+    pfe:urlFiche "https://esihub.net/reports/elaboration-dun-syst%C3%A8me-pour-le-monitoring-et-la--24d57ba5f9224f179afdb81cd550d1a9/"^^xsd:anyURI .
+
+d:rapport_2820517216524ce988bb2ed53bec94e6 a pfe:RapportPFE ;
+    rdfs:label "Implémentation d'une solution \"Computer vision\" pour l'Automatisation des processus de l'identification des informations et de la reconnaissance faciale des clients de la Banque populaire" ;
+    pfe:aPourMotCle d:mc_automation,
+        d:mc_extraction,
+        d:mc_face-matching,
+        d:mc_ocr,
+        d:mc_pre-processing ;
+    pfe:anneeCycle 3 ;
+    pfe:appartientAPromotion d:promo_2019 ;
+    pfe:appartientAuDomaine pfe:Dom_Vision ;
+    pfe:langue "French" ;
+    pfe:realiseChez d:org_berexia-conseil ;
+    pfe:redigePar d:ing_ayoub-beloua ;
+    pfe:resume "#" ;
+    pfe:titre "Implémentation d'une solution \"Computer vision\" pour l'Automatisation des processus de l'identification des informations et de la reconnaissance faciale des clients de la Banque populaire" ;
+    pfe:urlFiche "https://esihub.net/reports/impl%C3%A9mentation-dune-solution-computer-vision-pour-2820517216524ce988bb2ed53bec94e6/"^^xsd:anyURI ;
+    pfe:urlPDF "https://drive.google.com/file/d/1GuUr7fnjONR6BJATmHMX4hVdpExoErDX/view"^^xsd:anyURI .
+
+d:rapport_473d8363176446d896858acf29297202 a pfe:RapportPFE ;
+    rdfs:label "Graph Neural Networks pour une meilleure cartographie des réseaux d’assainissement" ;
+    pfe:aPourMotCle d:mc_graph,
+        d:mc_graph-convultional-neural,
+        d:mc_graph-neural-networks,
+        d:mc_sewer-networks ;
+    pfe:anneeCycle 3 ;
+    pfe:appartientAPromotion d:promo_2020 ;
+    pfe:langue "French" ;
+    pfe:realiseChez d:org_berger-levrault ;
+    pfe:redigePar d:ing_reda-abdou ;
+    pfe:resume "# ↑" ;
+    pfe:titre "Graph Neural Networks pour une meilleure cartographie des réseaux d’assainissement" ;
+    pfe:urlFiche "https://esihub.net/reports/graph-neural-networks-pour-une-meilleure-cartograp-473d8363176446d896858acf29297202/"^^xsd:anyURI .
+
+d:rapport_5314ee296d0340e8b56014c4ae68352d a pfe:RapportPFE ;
+    rdfs:label "Development and deployment of a Requirements Quality Inspection tool based on Natural Language Processing" ;
+    pfe:aPourMotCle d:mc_agile,
+        d:mc_ai,
+        d:mc_angular,
+        d:mc_automation,
+        d:mc_incose,
+        d:mc_nlp,
+        d:mc_ontologies,
+        d:mc_quality-inspection,
+        d:mc_requirements,
+        d:mc_requirements-engineering,
+        d:mc_requirements-validation,
+        d:mc_web-development ;
+    pfe:anneeCycle 3 ;
+    pfe:appartientAPromotion d:promo_2022 ;
+    pfe:langue "English" ;
+    pfe:realiseChez d:org_lear-corporation-engineering ;
+    pfe:redigePar d:ing_khalid-kassi ;
+    pfe:resume "# ** One of the four core steps of requirements engineering is requirements validation. The goal of this step is to guarantee that the requirements, on the one hand, meet the actual wishes and needs of the stakeholders and, on the other hand, are of sufficient quality to permit effective completion of subsequent development activities such as design, implementation, and testing. Even though specific notations, description templates, and best practices for writing good requirements have existed for many years, many companies still find it difficult to capture, document and manage their requirements regarding these quality criteria, and the question of reliable automation of quality assurance arises as a result of the increasing digitization, particularly of software development activities themselves. Therefore, this project outlines the steps involved in developing a quality inspection tool that will be an automated tool capable of helping engineers improve the quality of requirements by conforming the requirements to a specific ontology, rules, processes, and templates defined in international standards using Artificial Intelligence and more specifically state-of-the-art NLP algorithms and strategies." ;
+    pfe:titre "Development and deployment of a Requirements Quality Inspection tool based on Natural Language Processing" ;
+    pfe:urlFiche "https://esihub.net/reports/development-and-deployment-of-a-requirements-quali-5314ee296d0340e8b56014c4ae68352d/"^^xsd:anyURI ;
+    pfe:urlPDF "https://drive.google.com/file/d/13uGFO8Zo-21PS2qSj40O7h444vj7W0vB/view"^^xsd:anyURI .
+
+d:rapport_6d7969fd812643c7b3995af518aaf28e a pfe:RapportPFE ;
+    rdfs:label "Leveraging Natural Language Processing Techniques to Analyze Agricultural Text Data: A Case Study on Risk Assessment Approaches" ;
+    pfe:aPourMotCle d:mc_machine-learning,
+        d:mc_natural-language-processing,
+        d:mc_risk,
+        d:mc_text-data ;
+    pfe:anneeCycle 3 ;
+    pfe:appartientAPromotion d:promo_2019 ;
+    pfe:langue "English" ;
+    pfe:realiseChez d:org_ocp ;
+    pfe:redigePar d:ing_hasna-najmi ;
+    pfe:resume "# : Detecting opportunities and threats from massive text data is a challenging task for most. Traditionally, companies would rely mainly on structured data to detect and predict risks, losing a huge amount of information that could be extracted from unstructured text data. Fortunately, industry 4.0 Technologies came to remedy this issue by innovating in data extraction and processing techniques, allowing us to understand and make use of Natural Language data and turning it into structures that a machine can process and extract insight from. This project aims to leverage natural language processing and machine learning techniques to build a model capable of modeling uncertainties and evaluating the risk level in each uncertainty cluster using massive text data. This work focuses mainly on information extracted regarding the agricultural field. Key words: Machine Learning, Natural Language Processing, Text data, Risk analysis, Risk evaluation, Agricultural Risk Assessment, Unstructured data." ;
+    pfe:titre "Leveraging Natural Language Processing Techniques to Analyze Agricultural Text Data: A Case Study on Risk Assessment Approaches" ;
+    pfe:urlFiche "https://esihub.net/reports/leveraging-natural-language-processing-techniques--6d7969fd812643c7b3995af518aaf28e/"^^xsd:anyURI ;
+    pfe:urlPDF "https://drive.google.com/file/d/1-tghAqrNCc0aiV140rZsuQc0xdehyeYe/view"^^xsd:anyURI .
+
+d:rapport_6dc216e24b274c2384137ae026a74d4d a pfe:RapportPFE ;
+    rdfs:label "Exploitation des CV de SO RECRUIT : NLP pour l'Extraction automatique d'informations pertinentes à partir de CV non structurés pour faciliter la recherche." ;
+    pfe:aPourMotCle d:mc_presentation ;
+    pfe:anneeCycle 3 ;
+    pfe:appartientAPromotion d:promo_2020 ;
+    pfe:appartientAuDomaine pfe:Dom_NLP ;
+    pfe:langue "French" ;
+    pfe:realiseChez d:org_direction-regionale-de-lhabitat-et-de-la-politique-de-la-ville-de-la-region-fes-meknes ;
+    pfe:redigePar d:ing_meryam-naji ;
+    pfe:resume "# ↑" ;
+    pfe:titre "Exploitation des CV de SO RECRUIT : NLP pour l'Extraction automatique d'informations pertinentes à partir de CV non structurés pour faciliter la recherche." ;
+    pfe:urlFiche "https://esihub.net/reports/exploitation-des-cv-de-so-recruit-nlp-pour-lextra-6dc216e24b274c2384137ae026a74d4d/"^^xsd:anyURI .
+
+d:rapport_6fafbed57ce645b0950ea54dcaa4045b a pfe:RapportPFE ;
+    rdfs:label "Exploitation des Tickets de Caisse pour le Suivi Budgétaire : Solution Data Science pour l'Extraction, Data Wrangling et l'Analyse Sémantique" ;
+    pfe:aPourMotCle d:mc_budget-monitoring,
+        d:mc_clustering,
+        d:mc_machine-learning,
+        d:mc_ocr,
+        d:mc_semantic-analysis ;
+    pfe:anneeCycle 3 ;
+    pfe:appartientAPromotion d:promo_2019 ;
+    pfe:langue "French" ;
+    pfe:realiseChez d:org_exvivo ;
+    pfe:redigePar d:ing_islame-kachade ;
+    pfe:resume "# This document is the result of my end-of-study project work that took place in Exvivo. And which concerns the extraction of data from till receipts in order to ensure budgetary follow-up. The objective of this project is to analyze and extract purchase data from the receipts of the various supermarkets in order to draw up balance sheets for individual budget forecasting. In this respect, this project aims to produce a generic prototype to recognize the different shapes of cash register receipts, as well as an OCR for the extraction of purchase data. The study also adopted a Clutering model to identify names of products that are similar but spelled differently. Then, after multiple syntactic and semantic processing at the data level, the OCR results are used to implement balance sheets for individual budgeting. Before starting the implementation, a study of the existing system was carried out and functional needs were defined in order to define the objectives to be achieved. Then, we documented the different technologies and techniques to realize the proposed solution and also focused on work related to our project. Finally, the last step presents the realization of the different steps of the design, let’s start with the application of CNN model on our basis which allows to recognize the tickets, then the procedure of preprocessing the tickets using image processing techniques this step is considered preparatory for the two following ones: segmentation and extraction. Then the analytical study is done on the level of the data extracted from the tickets with a clustering model: affinity propagation in order to correct extraction errors on the one hand in addition to Data Wrangling, and on the other hand to unify the nominations of products that are the same but are written differently and finally we use the processed data to establish forecast balances and conclude customer consumption habits. Keywords: OCR, Machine Learning, budget monitoring, semantic analysis, Clustering, receipt, Data Wrangling" ;
+    pfe:titre "Exploitation des Tickets de Caisse pour le Suivi Budgétaire : Solution Data Science pour l'Extraction, Data Wrangling et l'Analyse Sémantique" ;
+    pfe:urlFiche "https://esihub.net/reports/exploitation-des-tickets-de-caisse-pour-le-suivi-b-6fafbed57ce645b0950ea54dcaa4045b/"^^xsd:anyURI ;
+    pfe:urlPDF "https://drive.google.com/file/d/1RlYdDVL90IQZ7P6eP-EF9vhpPCs_qw1h/view"^^xsd:anyURI .
+
+d:rapport_7311d3ec230c48d49eaba01c2312acef a pfe:RapportPFE ;
+    rdfs:label "Prédiction des propriétés du sol à l'aide des Signatures spectrales de sols par Intelligence Artificielle" ;
+    pfe:aPourMotCle d:mc_artificial-intelligence,
+        d:mc_deep-learning,
+        d:mc_machine-learning,
+        d:mc_vis-nir-spectroscopy ;
+    pfe:anneeCycle 3 ;
+    pfe:appartientAPromotion d:promo_2021 ;
+    pfe:langue "French" ;
+    pfe:realiseChez d:org_mascir ;
+    pfe:redigePar d:ing_layla-razzougui ;
+    pfe:resume "# . As part of my end-of-studies project at the School of Information Sciences (ESI) and in order to obtain the state engineer diploma in data and knowledge engineering, I carried out my end of studies internship at MAScIR in Rabat. In recent years, VIS-NIR spectroscopy has rapidly emerged and become one of the most powerful tools for the analysis, control and detection of soil characteristics. The aim of VISNIR spectroscopy is to obtain the spectral signature, which can be used as a fingerprint to characterize the chemical composition of soil characteristics. This work consists of using the technology of VIS-NIR spectroscopy, for the processing and manipulation of spectral databases, also using artificial intelligence.We distinguish two machine learning approaches: regression and classification which in our project has made the objective of several tests in order to predict with great precision the characteristics of the soil among others the PH, nitrogen, Phosphorus P, Potassium K, the organic matter OM and the electrical conductivity EC. Specifically, this report synthesizes the fruit of our work which aimed to predict the characteristics of European soils. Before embarking on the realization of the project we started the documentation relating to the spectroscopy and the application of artificial intelligence in the field of agriculture as well as the selection of attributes and evaluation of the models. Finally, the last step presents the realization of the different stages of the prediction process, from the preparation of data to the implementation of the models. The approach is tested using a European LUCAS 2015 soil spectral database. Keywords: Deep learning, machine learning, artificial intelligence, VIS-NIR spectroscopy, spectral data, spectral signature, soils, agriculture, LUCAS 2015" ;
+    pfe:titre "Prédiction des propriétés du sol à l'aide des Signatures spectrales de sols par Intelligence Artificielle" ;
+    pfe:urlFiche "https://esihub.net/reports/pr%C3%A9diction-des-propri%C3%A9t%C3%A9s-du-sol-%C3%A0-laide-des-sign-7311d3ec230c48d49eaba01c2312acef/"^^xsd:anyURI ;
+    pfe:urlPDF "https://drive.google.com/file/d/1HzsHCGkjCScA2-JIi74Bdre7ixpCADIp/view"^^xsd:anyURI .
+
+d:rapport_82a63abef13c4817a5acd3c20f87be89 a pfe:RapportPFE ;
+    rdfs:label "Conception & mise en place d’une plateforme multi modèles pour la détection des anomalies" ;
+    pfe:aPourMotCle d:mc_active-learning,
+        d:mc_anomalies,
+        d:mc_deep-learning,
+        d:mc_generative-antagonistic-networks ;
+    pfe:anneeCycle 3 ;
+    pfe:appartientAPromotion d:promo_2020 ;
+    pfe:langue "French" ;
+    pfe:realiseChez d:org_ocp ;
+    pfe:redigePar d:ing_nabila-ounasser ;
+    pfe:resume "# The detection of anomalies, which has become one of the main objectives of companies, relies on artificial intelligence, the latter offering proactive approaches makes it possible to identify abnormal behaviors within the pool of collected data. These datasets contain a majority (normal) class and the rest of the data, which does not have the same characteristics as that of normal data, is reported as anomaly. Existing proactive approaches are generally based on tagged data, and their performance depends mainly on the tagging effort. Anomalies can generally result in problems depending on the sector studied, such as structural defects, errors, intrusions or fraud. In this context, this report is aimed at designing and implementing a proactive solution for the unsupervised detection of anomalies for the benefit of the OCP Group, through the analysis and processing of numerous, diversified and not labeled. After having carried out a study and a needs analysis for a precise definition of the objectives, this makes it possible to meet expectations with regard to the project. Then, we based ourselves on the documentation which allowed us to explore the different methods of solving the problem, namely Machine Learning algorithms, GAN model methods and methods based on autoencoders. Then, after having developed the Machine Learning models (OC-SVM, LOF, Isolation Forest and KMeans), the GAAL methods and the DAGMM model, we carried out a comparative study between them to finally extract the most efficient models, which will remain applicable to the actual data of OCP Group entities and we will be able to detect future malicious threats that attack the information assets. Finally, we designed and implemented a configurable platform where we integrated the most efficient models, which are the GAAL (MOGAAL and SOGAAL) and DAGMM methods with an accuracy of 0.9 on certain datasets. With this platform, we are able to visualize our data, perform descriptive analyzes and apply proactive approaches to unsupervised anomaly detection. Keywords: Anomalies, Deep learning, Generative antagonistic networks, active learning, Autoencoders." ;
+    pfe:titre "Conception & mise en place d’une plateforme multi modèles pour la détection des anomalies" ;
+    pfe:urlFiche "https://esihub.net/reports/conception--mise-en-place-dune-plateforme-multi--82a63abef13c4817a5acd3c20f87be89/"^^xsd:anyURI ;
+    pfe:urlPDF "https://drive.google.com/file/d/1w51tUwgz0DHJQaZCMR00sSSw48tMbYyj/view"^^xsd:anyURI .
+
+d:rapport_87baaa26f55f4d8982bcfe4965f11515 a pfe:RapportPFE ;
+    rdfs:label "Prédiction de la consommation électrique par un prototype de Machine Learning et Deep Learning : Comparaison entre les Méthodes uni-variées et multivariées, étude de l’impact des données météorologiques et la génération des énergies renouvelables." ;
+    pfe:aPourMotCle d:mc_deep-learning,
+        d:mc_hybrid-models,
+        d:mc_monitoring-system,
+        d:mc_prediction,
+        d:mc_univariate ;
+    pfe:anneeCycle 3 ;
+    pfe:appartientAPromotion d:promo_2021 ;
+    pfe:langue "French" ;
+    pfe:realiseChez d:org_universite-mohamed-v-de-rabat-institut-scientifique ;
+    pfe:redigePar d:ing_naima-oubalouk ;
+    pfe:resume "# Electric energy is a main cog in the economic circuit in Morocco, in which all activity is both cause and consequence of development, especially with the development of Smart Grid hence the interest of monitoring systems for control, good planning to forecast electrical loads and reduction of excessive electricity generation. These kinds of systems also allow for realistic energy price estimation, scheduling management and future capacity planning. It is in this context that our end-of-study project, carried out within the scientific institute of Rabat, has objective to design and implement a supervision system, which base on the forecast of the consumption of electrical energy. To do this, we base on a comparison between several methods used to forecast energy in order to understand the impact of meteorological data on their forecast performance on the one hand and an analysis of the relationship between the total load of electricity (consumption) and the generation of renewable solar and wind energy. We consider both time series and linear statistical regression models as well as linear and nonlinear machine learning and deep learning methods. We will also create hybrid methods by combining these different models. To achieve this work, we first started by specifying the body’s needs at the end of the monitoring system for the prediction of electricity consumption, then we proceeded to its design and implementation. In order to improve the performance of the prediction, we have developed a benchmark between several models of time series, machine learning, and deep learning to deal with the univariate and multivariate case. We have also implemented hybrid models such as ARIMA&SVR, ARIMA&LSTM, and CNN&LSTM. The results of the evaluation show that deep learning models and hybrid models perform better for both modalities. The CNN&LSTM model outperforms all models developed, making it the best model in our study. The system implementation with Python language, known for both its simplicity and its robustness and which relies on more solid libraries for data visualization and implementation of time series models, Machine Learning and Deep Learning for Forecasting. Keywords: Monitoring system, Prediction, Univariate, Deep Learning, Hybrid models, electricity consumption, Smart Grid, economic, renewable Énergies, Multivariate, Machine Learning, Python." ;
+    pfe:titre "Prédiction de la consommation électrique par un prototype de Machine Learning et Deep Learning : Comparaison entre les Méthodes uni-variées et multivariées, étude de l’impact des données météorologiques et la génération des énergies renouvelables." ;
+    pfe:urlFiche "https://esihub.net/reports/pr%C3%A9diction-de-la-consommation-%C3%A9lectrique-par-un-pr-87baaa26f55f4d8982bcfe4965f11515/"^^xsd:anyURI ;
+    pfe:urlPDF "https://drive.google.com/file/d/1d6snB1x8PVNabWYtWeyl_dgeOV-7f0TR/view"^^xsd:anyURI .
+
+d:rapport_88dc8918870043299ac929297a3e8c08 a pfe:RapportPFE ;
+    rdfs:label "Conception et mise en place d'une solution Deep Learning pour la détection des véhicules dans les" ;
+    pfe:aPourMotCle d:mc_convolutional-neural-network-cnn,
+        d:mc_deep-learning,
+        d:mc_real-time-object-detection ;
+    pfe:anneeCycle 3 ;
+    pfe:appartientAPromotion d:promo_2021 ;
+    pfe:langue "French" ;
+    pfe:realiseChez d:org_autoroutes-du-maroc ;
+    pfe:redigePar d:ing_elbouaaichi-nour-elhouda ;
+    pfe:resume "# Data fusion has been widely studied in the field of artificial intelligence. Information is generally considered imperfect. Therefore, the combination of several heterogeneous information sources can lead to a more global, more complete and more accurate information [1]. In this regard, the Société Nationale des Autoroutes du Maroc (ADM) is aware of the importance and purposes of this merger to help improve the performance of systems for predicting and monitoring the flow of highway traffic, and has decided to exploit all of its data sources from various data providers. These providers include surveillance cameras and transactional data. In this context, this memoir is included, which aims to focus firstly on the use of video data for the detection and counting of vehicles in real time and secondly to merge these data with the transactional data to help improve the prediction of highway traffic flow. To achieve this goal, convolutional neural networks are being studied with the aim of developing a detection model, capable of recognizing vehicles in video streams with high precision and fast computing time. YOLOV4 is the vehicle detection model that has been studied and optimized throughout this work. The DeepSORT tracking algorithm has been studied and associated with the YOLOV4 detection model in a final model that will be responsible for the detection and counting of vehicles in particular areas, through different videos in real time. In the second part of the project, we are interested in, the fusion of transactional data and video data as a support to improve the prediction of the flow of motorway traffic. For this, we have studied the theory of evidence for modeling, combination and decision. This theory makes it possible to represent both the uncertainty and the imprecision of the information obtained from each source, by assigning weights for each data source which apply not only to a single condition but to a set of conditions. Keywords: Deep Learning, convolutional neural network (CNN), real-time object detection, real-time object tracking, multiple object tracking, data fusion." ;
+    pfe:titre "Conception et mise en place d'une solution Deep Learning pour la détection des véhicules dans les" ;
+    pfe:urlFiche "https://esihub.net/reports/conception-et-mise-en-place-dune-solution-deep-le-88dc8918870043299ac929297a3e8c08/"^^xsd:anyURI ;
+    pfe:urlPDF "https://drive.google.com/file/d/1PFfd1TvwjkZwVAujr3IgKFf7je_verTm/view"^^xsd:anyURI .
+
+d:rapport_89179435511342ad88744c768f656f15 a pfe:RapportPFE ;
+    rdfs:label "L’apprentissage multi-tâche pour la segmentation et la classification des cancers à partir des images médicales" ;
+    pfe:aPourMotCle d:mc_classification,
+        d:mc_deep-learning,
+        d:mc_multi-task-learning,
+        d:mc_segmentation ;
+    pfe:anneeCycle 3 ;
+    pfe:appartientAPromotion d:promo_2021 ;
+    pfe:langue "French" ;
+    pfe:realiseChez d:org_ensias ;
+    pfe:redigePar d:ing_ikram-iaich ;
+    pfe:resume "# Cancer is a very dangerous disease that always requires an accurate and early diagnosis. During the treatment process, a large amount of imaging data is generated. This huge amount of data is usually complex and difficult to interpret with human vision because of the noise caused by the imaging systems and the diversity of modality, source and size. Artificial intelligence today is widely applied to all aspects of medical image analysis, including oncology, making high precision diagnosis possible. It is proving to be one of the best ways to analyze and make predictions based on large imaging data sets. The advent of AI methods and deep learning in particular is bringing great success in many computer vision applications such as medical image classification and segmentation. Both of these tasks provide a better understanding of cancer and a better definition of the most effective treatment. But technically, classification and segmentation models are very expensive and require large datasets, powerful RAM and long training times. Multi-task learning, a deep learning algorithm, is the best way to overcome the problems of singletask classification and segmentation. It allows to improve the results of both tasks by using a single model that shares the necessary resources. In this context, the objective of this report is to implement a Deep Learning-based solution for the classification and segmentation of different types of cancer from medical images of different modalities. To meet this objective, we have built two Multi-task models for the classification and segmentation tasks in order to choose the best model later on. Both models are based on the U-net Model by replacing its encoder with pre-trained models(VGG&-, Mobilenetv2). The proposed models are evaluated and compared with other single-task techniques of image segmentation and classification namely U-net for segmentation and VGG-16 and Mobilenetv2 for classification. The obtained results show very encouraging performances of the multi-task compared to the single-task models. ↑" ;
+    pfe:titre "L’apprentissage multi-tâche pour la segmentation et la classification des cancers à partir des images médicales" ;
+    pfe:urlFiche "https://esihub.net/reports/lapprentissage-multi-t%C3%A2che-pour-la-segmentation-e-89179435511342ad88744c768f656f15/"^^xsd:anyURI .
+
+d:rapport_918e8a47f78e4c55bde67e60f87aeb86 a pfe:RapportPFE ;
+    rdfs:label "Refonte de la plateforme SAP BI pour l’optimisation des KPIs de l’activité commerciale du Holding Al Omrane" ;
+    pfe:aPourMotCle d:mc_bi,
+        d:mc_datamart,
+        d:mc_datawarehouse,
+        d:mc_kpi,
+        d:mc_sap-bo,
+        d:mc_sap-bw,
+        d:mc_sap-r-3 ;
+    pfe:anneeCycle 3 ;
+    pfe:appartientAPromotion d:promo_2017 ;
+    pfe:langue "French" ;
+    pfe:realiseChez d:org_al-omrane ;
+    pfe:redigePar d:ing_majdouline-azhar ;
+    pfe:resume "#" ;
+    pfe:titre "Refonte de la plateforme SAP BI pour l’optimisation des KPIs de l’activité commerciale du Holding Al Omrane" ;
+    pfe:urlFiche "https://esihub.net/reports/refonte-de-la-plateforme-sap-bi-pour-loptimisatio-918e8a47f78e4c55bde67e60f87aeb86/"^^xsd:anyURI ;
+    pfe:urlPDF "https://drive.google.com/file/d/19HGb1L4-jGOIQGDraz544EKSIwroa68I/view"^^xsd:anyURI .
+
+d:rapport_95c93571b3334c7683259e29bdb9b3f6 a pfe:RapportPFE ;
+    rdfs:label "Development and Deployment of the HR modules of an ERP for a company’s internal management" ;
+    pfe:aPourMotCle d:mc_azure-devops,
+        d:mc_digital-ocean,
+        d:mc_django,
+        d:mc_erp,
+        d:mc_python,
+        d:mc_react,
+        d:mc_typescript ;
+    pfe:anneeCycle 3 ;
+    pfe:appartientAPromotion d:promo_2021 ;
+    pfe:langue "English" ;
+    pfe:realiseChez d:org_avaliance ;
+    pfe:redigePar d:ing_oussama-baoui ;
+    pfe:resume "# This report summarizes the work done as part of my end-of-studies internship within Avaliance. The project aim is to develop and deploy a web-based ERP (Enterprise Resource Planning) app, with plans to adapt it to mobile phones in the future, for the company’s internal management. Including deployment automation and DevOps best practices. The main phases that led to the completion of the project are: Survey and analysis: this phase allowed me to get an idea about the application’s needs in terms of functionality and requirements, analysing the company’s existing ERP was very essential to understanding what already exists and what need to be created from scratch. Conception: During this phase, the whole development team got together to construct a rough conception of the flow of the application (how it should look, feel and how to interact with it) Implementation and deployment: this phase consisted firstly of defining the application’s technical architecture and the tools that will be used, then secondly of the distribution of the work on the team to optimize the realization of the appropriate modules and functionalities offered by the application." ;
+    pfe:titre "Development and Deployment of the HR modules of an ERP for a company’s internal management" ;
+    pfe:urlFiche "https://esihub.net/reports/development-and-deployment-of-the-hr-modules-of-an-95c93571b3334c7683259e29bdb9b3f6/"^^xsd:anyURI ;
+    pfe:urlPDF "https://drive.google.com/file/d/1p2JBE5xkU9JZKXVahJhdlzfK8ED3wm9B/view"^^xsd:anyURI .
+
+d:rapport_991bd9efb26547e8a26658f8c4a3f652 a pfe:RapportPFE ;
+    rdfs:label "Development and Deployment of a Web-Based SaaS (Software-as-a-Service) App for Hotels Internal Management" ;
+    pfe:aPourMotCle d:mc_ci-cd,
+        d:mc_devops,
+        d:mc_firebase,
+        d:mc_google-cloud-platform,
+        d:mc_saas,
+        d:mc_software-as-a-service ;
+    pfe:anneeCycle 3 ;
+    pfe:appartientAPromotion d:promo_2020 ;
+    pfe:langue "English" ;
+    pfe:realiseChez d:org_digimental,
+        d:org_universite-mohamed-v-de-rabat-institut-scientifique ;
+    pfe:redigePar d:ing_kerbal-ilyas ;
+    pfe:resume "#" ;
+    pfe:titre "Development and Deployment of a Web-Based SaaS (Software-as-a-Service) App for Hotels Internal Management" ;
+    pfe:urlFiche "https://esihub.net/reports/development-and-deployment-of-a-web-based-saas-so-991bd9efb26547e8a26658f8c4a3f652/"^^xsd:anyURI ;
+    pfe:urlPDF "https://drive.google.com/file/d/1RKqILrKhrxBLGg5SDPR_EngKXRACN8w0/view"^^xsd:anyURI .
+
+d:rapport_9b3a28442dd94908b96d35370b618b9c a pfe:RapportPFE ;
+    rdfs:label "Répondre automatiquement aux incidents IT par le Deep Learning et proposition d’une nouvelle approche question answering basée sur SpanBERT et LSTM" ;
+    pfe:aPourMotCle d:mc_automatic-incident-responses,
+        d:mc_beto,
+        d:mc_deep-learning,
+        d:mc_question-answering ;
+    pfe:anneeCycle 3 ;
+    pfe:appartientAPromotion d:promo_2021 ;
+    pfe:langue "French" ;
+    pfe:realiseChez d:org_grupo-avalon ;
+    pfe:redigePar d:ing_nour-eddine-zekaoui ;
+    pfe:resume "# Question answering has become one of the main objectives of companies. It automatically provides immediate answers to problems that a user may encounter when interacting with a service offered by a company. Traditional methods of incident response have several limitations that can impose damage and loss, and which can lead to critical shutdowns of business processes. In this regard, the host organization « Grupo AVALON » which operates in the IT field has decided to invest in artificial intelligence, intending to implement a question answering solution to answer automatically to IT incidents reported by its customers and employees. Therefore, to meet the needs of the host organization, we proposed a solution based on the latest models that marked the new era of natural language processing to provide rapid, automatic, and correct responses to incidents, through the use of textual data. On the other hand, for a precise definition of the objectives, we carried out a study and a needs analysis, with the intention of best meeting the expectations concerning the project. Then, we were inspired by a recent literature review, which allowed us to analyze the different scientific approaches adopted to solve the problem, namely, Deep Learning models and models based on transformers like BERT and its variants. Finally, we developed and compared the Deep Learning models, namely, BETO, BERT, mBERT, SpanBERT, then we proposed new approaches based on the hybridization of these models. In particular, BETO-LSTM, BETO-BiLSTM, BERT-LSTM, BERT-BiLSTM, SpanBERTLSTM, SpanBERT-BiLSTM, SpanBERTLarge-LSTM, and SpanBERTLarge-LSTM and this, for two types of datasets. To conclude, that the BETO model is the one that best models the incident dataset with an F1 score of 88.77%. Then, thanks to our approach, we were able to exceed and outperform the advanced models, namely, BERT and its variant SpanBERT, by our SpanBERTLarge-LSTM model which gave the best result with an Exact Match of 84.5094% on the benchmarking question answering dataset SQuaD." ;
+    pfe:titre "Répondre automatiquement aux incidents IT par le Deep Learning et proposition d’une nouvelle approche question answering basée sur SpanBERT et LSTM" ;
+    pfe:urlFiche "https://esihub.net/reports/r%C3%A9pondre-automatiquement-aux-incidents-it-par-le-d-9b3a28442dd94908b96d35370b618b9c/"^^xsd:anyURI ;
+    pfe:urlPDF "https://drive.google.com/file/d/1cmfdh3nRLI2W5_bvAIbL-LVtdz06grH0/view"^^xsd:anyURI .
+
+d:rapport_a21419e0bd864f31948121b503bc2d2d a pfe:RapportPFE ;
+    rdfs:label "Réseaux antagonsites génératifs ( GAN ) et apprentissage actif ( AL ) pour la détection non supervisée des transactions bancaires frauduleuses" ;
+    pfe:aPourMotCle d:mc_active-learning,
+        d:mc_bank,
+        d:mc_deep-learning,
+        d:mc_generative-adversarial-networks,
+        d:mc_outliers ;
+    pfe:anneeCycle 3 ;
+    pfe:appartientAPromotion d:promo_2019 ;
+    pfe:langue "French" ;
+    pfe:realiseChez d:org_societe-generale ;
+    pfe:redigePar d:ing_hajar-afilal ;
+    pfe:resume "#" ;
+    pfe:titre "Réseaux antagonsites génératifs ( GAN ) et apprentissage actif ( AL ) pour la détection non supervisée des transactions bancaires frauduleuses" ;
+    pfe:urlFiche "https://esihub.net/reports/r%C3%A9seaux-antagonsites-g%C3%A9n%C3%A9ratifs--gan--et-apprent-a21419e0bd864f31948121b503bc2d2d/"^^xsd:anyURI ;
+    pfe:urlPDF "https://drive.google.com/file/d/1M5ERKqgGoiO_kU6zkT-S_WGrF1cNUU6D/view"^^xsd:anyURI .
+
+d:rapport_a4faf3869c4a433a8a69f55250195043 a pfe:RapportPFE ;
+    rdfs:label "Prédiction & classification des Incidents Ferroviaires du Matériel Roulant." ;
+    pfe:aPourMotCle d:mc_data-science,
+        d:mc_deep,
+        d:mc_machine-learning,
+        d:mc_prediction,
+        d:mc_railway-incidents,
+        d:mc_time-series ;
+    pfe:anneeCycle 3 ;
+    pfe:appartientAPromotion d:promo_2021 ;
+    pfe:langue "French" ;
+    pfe:realiseChez d:org_oncf ;
+    pfe:redigePar d:ing_samah-daoudi ;
+    pfe:resume "# The rail transport system is made up of industrial assets that require considerable investment in terms of maintenance. This applies to rolling stock such as trains, locomotives, wagons, and even more to infrastructure such as tracks and tunnels. However, environmental conditions or mechanical forces can lead to degradation of the tracks and machines. In this context, the objective of this report is to design and implement a predictive solution of future incidents for the Office National des Chemins de Fer. This predictive analysis uses historical data of the ONCF, in the form of time series, this information is stored to allow the realization of several analyses and to make more informed strategic decisions for the future. After a good documentation of the different techniques dedicated to solve the problem, namely, the machine learning algorithms and those of deep learning, then, we conceptualized our project with a process to follow during the realization of this project, to finally start the realization part which includes three main parts, the prediction of the number of breakdowns per day, the prediction of the delays of the breakdowns (direct delay, indirect delay and cumulative delay) and the classification of the nature of the railway breakdowns. First, for the prediction of the number of failures per day, we tested a range of models, namely, ARIMA, LSTM, BiLSTM, GRU and SVR, the latter with better results in terms of coordination of test and predicted data. Then, for the prediction of the failure delays, we used the VAR model and LSTM, after the evaluation, we could conclude that LSTM gives better results of accuracy with 92% and an RMSE equal to 0.006. Finally, for the classification of the nature of failures, we tried several Machine Learning models, such as k-Nearest Neighbours, SVM, Random Forest&mldr; Keywords: Prediction, Railway incidents, Data Science, Time Series, Machine learning, Deep learning, ARIMA, LSTM, SVM, GRU." ;
+    pfe:titre "Prédiction & classification des Incidents Ferroviaires du Matériel Roulant." ;
+    pfe:urlFiche "https://esihub.net/reports/pr%C3%A9diction--classification-des-incidents-ferrovia-a4faf3869c4a433a8a69f55250195043/"^^xsd:anyURI ;
+    pfe:urlPDF "https://drive.google.com/file/d/1WCR3P6hyzv7vUBROIu6b5YO50le3fJg5/view"^^xsd:anyURI .
+
+d:rapport_a7391e0794a447ba8c24cf1e425f2d76 a pfe:RapportPFE ;
+    rdfs:label "Conception et la réalisation d’un système d’aide à la décision et prédiction des affaires judiciaires" ;
+    pfe:anneeCycle 3 ;
+    pfe:appartientAPromotion d:promo_2019 ;
+    pfe:appartientAuDomaine pfe:Dom_ML ;
+    pfe:langue "French" ;
+    pfe:realiseChez d:org_le-ministere-de-la-justice-le-conseil-superieur-de-la-magistrature-cour-de-cassation ;
+    pfe:redigePar d:ing_baraka-kaoutar ;
+    pfe:resume "#" ;
+    pfe:titre "Conception et la réalisation d’un système d’aide à la décision et prédiction des affaires judiciaires" ;
+    pfe:urlFiche "https://esihub.net/reports/conception-et-la-r%C3%A9alisation-dun-syst%C3%A8me-daide-%C3%A0-a7391e0794a447ba8c24cf1e425f2d76/"^^xsd:anyURI ;
+    pfe:urlPDF "https://drive.google.com/file/d/17NGvQKXdRoNkPYAXRYM5I36jBJTi1sbj/view"^^xsd:anyURI .
+
+d:rapport_a96fee1ee001442399b0af551eb52506 a pfe:RapportPFE ;
+    rdfs:label "Prédiction du flux de trafic autoroutier avec des séries chronologiques multivariées et intégration de données de multiples sources: cas de la société ADM" ;
+    pfe:aPourMotCle d:mc_deep-learning,
+        d:mc_highway-traffic-prediction,
+        d:mc_machine-learning,
+        d:mc_multivariate-time ;
+    pfe:anneeCycle 3 ;
+    pfe:appartientAPromotion d:promo_2021 ;
+    pfe:langue "French" ;
+    pfe:realiseChez d:org_autoroutes-du-maroc ;
+    pfe:redigePar d:ing_kaoutar-aissaoui ;
+    pfe:resume "#" ;
+    pfe:titre "Prédiction du flux de trafic autoroutier avec des séries chronologiques multivariées et intégration de données de multiples sources: cas de la société ADM" ;
+    pfe:urlFiche "https://esihub.net/reports/pr%C3%A9diction-du-flux-de-trafic-autoroutier-avec-des--a96fee1ee001442399b0af551eb52506/"^^xsd:anyURI ;
+    pfe:urlPDF "https://drive.google.com/file/d/1-J7VlYdg3Y_iyhYCSP1b40zYM9uRf9Y2/view"^^xsd:anyURI .
+
+d:rapport_b0555406a08b406e8f158a6a4e8c551b a pfe:RapportPFE ;
+    rdfs:label "Mise en place d’une solution Big Data et Machine Learning pour prédire les incidents ferroviaires" ;
+    pfe:anneeCycle 3 ;
+    pfe:appartientAPromotion d:promo_2019 ;
+    pfe:appartientAuDomaine pfe:Dom_DataScience,
+        pfe:Dom_ML ;
+    pfe:langue "French" ;
+    pfe:realiseChez d:org_oncf ;
+    pfe:redigePar d:ing_bouchra-bouziane ;
+    pfe:resume "#" ;
+    pfe:titre "Mise en place d’une solution Big Data et Machine Learning pour prédire les incidents ferroviaires" ;
+    pfe:urlFiche "https://esihub.net/reports/mise-en-place-dune-solution-big-data-et-machine-l-b0555406a08b406e8f158a6a4e8c551b/"^^xsd:anyURI ;
+    pfe:urlPDF "https://drive.google.com/file/d/1Oj_Wl7_8cjSriGHkB4GrXIxcnDEGciOy/view"^^xsd:anyURI .
+
+d:rapport_b4555c315968404587fd1e8978422e64 a pfe:RapportPFE ;
+    rdfs:label "Vers une solution de veille e-réputation, basée sur la technologie Big Data, pour l’extraction et l’analyse des sentiments sur Twitter : Cas du tourisme marocain" ;
+    pfe:aPourMotCle d:mc_big-data,
+        d:mc_e-reputation,
+        d:mc_morocco,
+        d:mc_opinion-mining,
+        d:mc_spark,
+        d:mc_spring-xd,
+        d:mc_tourism ;
+    pfe:anneeCycle 3 ;
+    pfe:appartientAPromotion d:promo_2016 ;
+    pfe:langue "French" ;
+    pfe:realiseChez d:org_ministere-du-tourisme ;
+    pfe:redigePar d:ing_fatima-ez-zahra-elghamrasni ;
+    pfe:resume "# This report summarizes the work done as part of my graduation project within the Ministry of Tourism. The project objective is the realization of a Big Data solution that extracts data from Twitter, to analyze the opinion expressed by Twitter users towards Morocco as a tourist destination, and view the results. Before turning to the functional details of the solution, a study of the existing within the Ministry to identify needs related to e-reputation, and expectations of stakeholders from my project. This is done using a predefined search methodology. Then I led a study on e-reputation in the tourism sector, the advent of Web 2.0 and Big Data, and then another study on the use of technology to analyze Big Data and visualize the opinions of tourists on Twitter; to have a solid background before starting the realization part. The modeling of information flows, use cases of the solution, interaction user interfaces and deliverables are necessary. For this reason, I spent a part in the overall design of the solution. While the second part, I realized a practical benchmark of few bricks of my solution. Finally, I presented the different components of my solution and the interactions between them, the last part is a tangible example of the proposed solution." ;
+    pfe:titre "Vers une solution de veille e-réputation, basée sur la technologie Big Data, pour l’extraction et l’analyse des sentiments sur Twitter : Cas du tourisme marocain" ;
+    pfe:urlFiche "https://esihub.net/reports/vers-une-solution-de-veille-e-r%C3%A9putation-bas%C3%A9e-su-b4555c315968404587fd1e8978422e64/"^^xsd:anyURI ;
+    pfe:urlPDF "https://drive.google.com/file/d/16J4OY6a3sYdXh-OlEivDj4R4Xy8FcSAI/view"^^xsd:anyURI .
+
+d:rapport_b61cdb9e336c42f2b9edadaa975ad932 a pfe:RapportPFE ;
+    rdfs:label "Le traitement du langage naturel pour l'analyse des données textuelles avec les méthodes machine-learning et deep-learning: Une étude de cas sur les demandes des clients de la Caisse Marocaine des Retraites." ;
+    pfe:aPourMotCle d:mc_automatic-responses,
+        d:mc_deep-learning,
+        d:mc_lda,
+        d:mc_machine-learning,
+        d:mc_nlp,
+        d:mc_query-analysis,
+        d:mc_short-text ;
+    pfe:anneeCycle 3 ;
+    pfe:appartientAPromotion d:promo_2021 ;
+    pfe:langue "French" ;
+    pfe:realiseChez d:org_caisse-marocaine-des-retraites ;
+    pfe:redigePar d:ing_ghizlane-bourahouat ;
+    pfe:resume "# ** Customer relations are one of the priorities of companies and organisations, the customer is king, so these requests and complaints must be taken seriously. These requests can come from different sources, and specifically through innovative technology platforms and tools. With the increase of these requests, the need to analyse them arises. These requests, which are unstructured, express the need, dissatisfaction or others must be analysed and studied to present a quality service with the required quality. Generally, organisations rely mainly on structured data to detect and predict customer needs because of the difficulty of detecting needs and desires from textual data. Hence the importance of natural language processing (NLP) techniques. This report summarises the work carried out, which aims to analyse the requests of the clients of the Moroccan Pension Fund in order to improve the quality of service. This project is divided into three phases, namely the extraction of themes present in the requests with the LDA algorithm, an analytical phase and a phase for the development of an automatic response system. In general, this project aims to exploit natural language processing, machine learning and deep learning techniques to build a model capable of analysing customer requests. In this sense, we carried out a Topic Modeling consisting of detecting the themes residing in the customer requests that reached a Topic coherence value equal to 57%, then we conducted an analytical study according to designed KPIs. Finally, we carried out an automatic response system with a deep learning model which achieved a better accuracy of 94%." ;
+    pfe:titre "Le traitement du langage naturel pour l'analyse des données textuelles avec les méthodes machine-learning et deep-learning: Une étude de cas sur les demandes des clients de la Caisse Marocaine des Retraites." ;
+    pfe:urlFiche "https://esihub.net/reports/le-traitement-du-langage-naturel-pour-lanalyse-de-b61cdb9e336c42f2b9edadaa975ad932/"^^xsd:anyURI ;
+    pfe:urlPDF "https://drive.google.com/file/d/1qpOhxDi8UAwMD97M_rd7NvpToaLK32Az/view"^^xsd:anyURI .
+
+d:rapport_b9c04e15fb0b4e0fa8eea589fcfaa7fb a pfe:RapportPFE ;
+    rdfs:label "Migration du module Activité Commerciale de Mercedes Benz France et la Maintenance corrective de son système d’information décisionnel." ;
+    pfe:aPourMotCle d:mc_bi-system,
+        d:mc_datawarehouse,
+        d:mc_etl,
+        d:mc_ibm-cognos,
+        d:mc_informatica,
+        d:mc_reporting ;
+    pfe:anneeCycle 3 ;
+    pfe:appartientAPromotion d:promo_2021 ;
+    pfe:langue "French" ;
+    pfe:realiseChez d:org_umanis ;
+    pfe:redigePar d:ing_chaimae-ababou ;
+    pfe:resume "#" ;
+    pfe:titre "Migration du module Activité Commerciale de Mercedes Benz France et la Maintenance corrective de son système d’information décisionnel." ;
+    pfe:urlFiche "https://esihub.net/reports/migration-du-module-activit%C3%A9-commerciale-de-merced-b9c04e15fb0b4e0fa8eea589fcfaa7fb/"^^xsd:anyURI ;
+    pfe:urlPDF "https://drive.google.com/file/d/1gf6kekXZf6ld0IJoIM8ZWfjqmOe2DxjS/view"^^xsd:anyURI .
+
+d:rapport_b9e9e1f996db444495bba9b85911229f a pfe:RapportPFE ;
+    rdfs:label "Détection de Fraude en Assurance Automobile" ;
+    pfe:aPourMotCle d:mc_data-science,
+        d:mc_deep-learning,
+        d:mc_insurance-fraud,
+        d:mc_lda,
+        d:mc_machine-learning ;
+    pfe:anneeCycle 3 ;
+    pfe:appartientAPromotion d:promo_2020 ;
+    pfe:langue "French" ;
+    pfe:realiseChez d:org_devoteam ;
+    pfe:redigePar d:ing_khadija-idmanssour ;
+    pfe:resume "# Fraud has become a major problem in the insurance industry. Many resources are invested to identify and prevent it. Traditional approaches to identifying fraud are rule-based, which means that strict and rapid rules for reporting fraudulent claims must be established manually and in advance. But these techniques are no longer effective because of the increase of data quantity to be processed and the variety of its types. For this, the techniques of Data Science present the obvious solution for this problem. In this regard, a client of the host company “DEVOTEAM”, which operates in the insurance field, decided to invest in Data Science, in order to create a solution for automobile insurance fraud detection. This report summarizes the work aimed at the realization of a fraud detection solution in automobile insurance. This solution uses three types of data, namely structured data, images of damaged cars and accident description texts. Before the realization of the project, we started with a documentation relating to the various techniques of resolution of the problem, namely the algorithms of supervised and unsupervised learning and the algorithms of deep learning. Then, we started to design the different models for each type of data. Finally, we started the realization part. We started by testing supervised classification models for the structured database, namely, SVM, KNN, Random Forest, Decision Tree, Naïve Bayes and Logistic Regression. Then we performed the model tuning and after the evaluation we were able to choose the SVM model which gave an accuracy of 0.93. For image data, we started with the application of the DenseNet-201 architecture, in order to confirm the damage, detect its location and its level of severity. Next, we applied optical character recognition to read the license plate. For the textual data, we applied the LDA model to extract the main topics (represented as a set of words) that occur in the texts. Keywords: Insurance Fraud, Data Science, Machine Learning, Deep Learning, LDA, DenseNet" ;
+    pfe:titre "Détection de Fraude en Assurance Automobile" ;
+    pfe:urlFiche "https://esihub.net/reports/d%C3%A9tection-de-fraude-en-assurance-automobile-b9e9e1f996db444495bba9b85911229f/"^^xsd:anyURI ;
+    pfe:urlPDF "https://drive.google.com/file/d/1fpG3N-EmIpP9tO2UuZsM6m52pzia9KM1/view"^^xsd:anyURI .
+
+d:rapport_bf057e6f3fbd4bc180cdd99248b9a0f0 a pfe:RapportPFE ;
+    rdfs:label "In silico prediction of influenza virus (H9N2) antigenicity from its hemagglutinin sequence and determination of antigenic sites likely to induce vaccination escape post mutation." ;
+    pfe:aPourMotCle d:mc_antigenic-sites,
+        d:mc_convolutional,
+        d:mc_h9n2,
+        d:mc_hemagglutinin-sequence,
+        d:mc_machine-learning ;
+    pfe:anneeCycle 3 ;
+    pfe:appartientAPromotion d:promo_2020 ;
+    pfe:langue "English" ;
+    pfe:realiseChez d:org_iav ;
+    pfe:redigePar d:ing_bassma-yahia ;
+    pfe:resume "#" ;
+    pfe:titre "In silico prediction of influenza virus (H9N2) antigenicity from its hemagglutinin sequence and determination of antigenic sites likely to induce vaccination escape post mutation." ;
+    pfe:urlFiche "https://esihub.net/reports/in-silico-prediction-of-influenza-virus-h9n2-ant-bf057e6f3fbd4bc180cdd99248b9a0f0/"^^xsd:anyURI ;
+    pfe:urlPDF "https://drive.google.com/file/d/1pIXSj-Urt9UOkDpzaZYpXj836xBkTEMS/view"^^xsd:anyURI .
+
+d:rapport_ce94533fffa246de8d2236048791c3e7 a pfe:RapportPFE ;
+    rdfs:label "Pilotage de l’activité bancaire de la CDG : Analyse et prédiction à l’aide des technologies du BI & ML" ;
+    pfe:anneeCycle 3 ;
+    pfe:appartientAPromotion d:promo_2019 ;
+    pfe:appartientAuDomaine pfe:Dom_BI,
+        pfe:Dom_ML ;
+    pfe:langue "French" ;
+    pfe:realiseChez d:org_cdg ;
+    pfe:redigePar d:ing_narjiss-elhamri ;
+    pfe:resume "#" ;
+    pfe:titre "Pilotage de l’activité bancaire de la CDG : Analyse et prédiction à l’aide des technologies du BI & ML" ;
+    pfe:urlFiche "https://esihub.net/reports/pilotage-de-lactivit%C3%A9-bancaire-de-la-cdg-analyse--ce94533fffa246de8d2236048791c3e7/"^^xsd:anyURI ;
+    pfe:urlPDF "https://drive.google.com/file/d/19bl2mRdcDUQMwwOSz9ugW3gUcPNkDAKk/view"^^xsd:anyURI .
+
+d:rapport_d03a480ee04843ad8f1a7c9b168567cd a pfe:RapportPFE ;
+    rdfs:label "Conception et mise en place d’une solution Deep Learning pour l’analyse des opinions exprimées sur l’image de SQLI à travers les réseaux sociaux" ;
+    pfe:aPourMotCle d:mc_attention,
+        d:mc_bert,
+        d:mc_bilstm,
+        d:mc_cnn,
+        d:mc_deep-learning,
+        d:mc_lstm,
+        d:mc_opinion-analysis,
+        d:mc_social-networks ;
+    pfe:anneeCycle 3 ;
+    pfe:appartientAPromotion d:promo_2021 ;
+    pfe:langue "French" ;
+    pfe:realiseChez d:org_sqli-digital-experience ;
+    pfe:redigePar d:ing_bencheikh-hanane ;
+    pfe:resume "#" ;
+    pfe:titre "Conception et mise en place d’une solution Deep Learning pour l’analyse des opinions exprimées sur l’image de SQLI à travers les réseaux sociaux" ;
+    pfe:urlFiche "https://esihub.net/reports/conception-et-mise-en-place-dune-solution-deep-le-d03a480ee04843ad8f1a7c9b168567cd/"^^xsd:anyURI ;
+    pfe:urlPDF "https://drive.google.com/file/d/1nZRIqsciW4Ywelm8Ek0kiliuJ-Jtt_MH/view"^^xsd:anyURI .
+
+d:rapport_d42e35202afe46d5be49e5ec943f01cf a pfe:RapportPFE ;
+    rdfs:label "Système de recommandation des livraisons basé sur l'optimisation des itinéraires" ;
+    pfe:aPourMotCle d:mc_based-content,
+        d:mc_collaboratif-filtering,
+        d:mc_machine-learning,
+        d:mc_recommendation-system ;
+    pfe:anneeCycle 3 ;
+    pfe:appartientAPromotion d:promo_2021 ;
+    pfe:langue "French" ;
+    pfe:realiseChez d:org_soft-center ;
+    pfe:redigePar d:ing_fatima-zahra-bouskil ;
+    pfe:resume "# Recommendation systems are among the promising aspects of machine learning that have revolutionized information retrieval. This thesis entitled “Delivery recommendation system based on route optimization” is a synthesis of our final year project, carried out within the company SoftCentre, in order to obtain the diploma of Data and Knowledge Engineer at the School of Information Sciences. This thesis introduces the use of a set of “Machine Learning” technologies in the field of recommendation systems .In particular our entire project aims to create a recommendation system that provides deliverers with relevant request recommendations to deliver as well as calculate the shortest path. To achieve this objective, we studied the scientific literature related to the subject in order to fully understand the problem and to identify possible solutions. Then we developed an overall solution design that shows the process followed to arrive at a recommendation system for deliverable requests. The results of the recommendations obtained prove the capacity of artificial intelligence and specifically machine learning to solve this type of problem." ;
+    pfe:titre "Système de recommandation des livraisons basé sur l'optimisation des itinéraires" ;
+    pfe:urlFiche "https://esihub.net/reports/syst%C3%A8me-de-recommandation-des-livraisons-bas%C3%A9-sur--d42e35202afe46d5be49e5ec943f01cf/"^^xsd:anyURI ;
+    pfe:urlPDF "https://drive.google.com/file/d/1avaiPyUSRBYwgZkbGHuXp2drxEZ8r9RY/view"^^xsd:anyURI .
+
+d:rapport_d583317c548b4356a8ee6abbf86b6651 a pfe:RapportPFE ;
+    rdfs:label "Conception et mise en place d’une solution Deep Learning pour l’analyse des opinions exprimées sur l’image d’Amendis à travers la presse électronique." ;
+    pfe:aPourMotCle d:mc_blstm,
+        d:mc_deep-learning,
+        d:mc_hierarchical-attention-network,
+        d:mc_opinion-analysis ;
+    pfe:anneeCycle 3 ;
+    pfe:appartientAPromotion d:promo_2019 ;
+    pfe:langue "French" ;
+    pfe:realiseChez d:org_amendis,
+        d:org_veolia ;
+    pfe:redigePar d:ing_rihab-esnoussi ;
+    pfe:resume "#" ;
+    pfe:titre "Conception et mise en place d’une solution Deep Learning pour l’analyse des opinions exprimées sur l’image d’Amendis à travers la presse électronique." ;
+    pfe:urlFiche "https://esihub.net/reports/conception-et-mise-en-place-dune-solution-deep-le-d583317c548b4356a8ee6abbf86b6651/"^^xsd:anyURI ;
+    pfe:urlPDF "https://drive.google.com/file/d/135weZl0oLGaceZqb8S0Iro0ISx8sX7Mc/view"^^xsd:anyURI .
+
+d:rapport_d671be1ef7aa40a4b79702eff01df185 a pfe:RapportPFE ;
+    rdfs:label "Conception et réalisation des états Sage BI pour la gestion des stocks avec le logiciel Sage 100cloud BI Reporting." ;
+    pfe:aPourMotCle d:mc_presentation ;
+    pfe:anneeCycle 3 ;
+    pfe:appartientAPromotion d:promo_2020 ;
+    pfe:appartientAuDomaine pfe:Dom_BI,
+        pfe:Dom_Cloud ;
+    pfe:langue "French" ;
+    pfe:realiseChez d:org_editinfo-it ;
+    pfe:redigePar d:ing_gueoual-chaimae ;
+    pfe:resume "#" ;
+    pfe:titre "Conception et réalisation des états Sage BI pour la gestion des stocks avec le logiciel Sage 100cloud BI Reporting." ;
+    pfe:urlFiche "https://esihub.net/reports/conception-et-r%C3%A9alisation-des-%C3%A9tats-sage-bi-pour-l-d671be1ef7aa40a4b79702eff01df185/"^^xsd:anyURI ;
+    pfe:urlPDF "https://drive.google.com/file/d/1Mogm9ltgioVEU9w_ADz0mjTzIVLD_uUB/view"^^xsd:anyURI .
+
+d:rapport_dd345488229e4fb1b3e7451fe85f425d a pfe:RapportPFE ;
+    rdfs:label "Mise en place d’une solution Deep Learning pour la fouille de l’opinion exprimée dans les retombées de presse au profit des clients d’Imperium Media" ;
+    pfe:aPourMotCle d:mc_cnn-convolutional-neural,
+        d:mc_deep-learning,
+        d:mc_opinion-analysis,
+        d:mc_press-releases ;
+    pfe:anneeCycle 3 ;
+    pfe:appartientAPromotion d:promo_2018 ;
+    pfe:langue "French" ;
+    pfe:realiseChez d:org_imperium-media ;
+    pfe:redigePar d:ing_hajar-naqachi ;
+    pfe:resume "# Among the fields of application of data analysis for value creation, Data as a science is a very rich domain that allows companies to structure and automate the processing of their data, using a “Cloud” network which ensures the confidentiality of the information communicated. This dissertation is part of the final project to obtain the degree of State Engineer at the School of Information Sciences (ESI), which took place within Imperium Media, one of the most recognized data providers in Morocco, for a four-month time interval. The goal of this research is to develop a solution for automating the analysis of opinions based on the impact of the press by using deep learning technology. Achieving this goal requires three phases: To have a wide visibility vis-à-vis the existing within the company, its know-how and the technologies used, in order to adapt the solution to the existing needs. Gather a lot of documentation about the key terms that make up the subject, namely the analysis of feelings, deep learning and of course the relationship between the two. Design and implement the press releases analysis solution to derive the tone of each article using convolutional neural networks (CNNs) and recurrent neural networks (RNNs), and making use of important libraries offered by Python, such as TensorFlow, Keras, NumPy and PyMongo libraries &mldr; Thus, in order to chart the path towards the achievement of these objectives, we adopted a direct observation method, a method of documentary research and field investigation. This approach has led to a better design of the solution that responds perfectly to the problem identified. Thus, we have been able to implement highly developed tools and very efficient methods for storing, processing and analyzing large amounts of data using different algorithms of Deep Learning. Keywords: Deep Learning, opinion analysis, press releases, CNN convolutional neural networks, recurrent neuron networks RNN, MongoDB, PyMongo, TensorFlow, NumPy, Keras." ;
+    pfe:titre "Mise en place d’une solution Deep Learning pour la fouille de l’opinion exprimée dans les retombées de presse au profit des clients d’Imperium Media" ;
+    pfe:urlFiche "https://esihub.net/reports/mise-en-place-dune-solution-deep-learning-pour-la-dd345488229e4fb1b3e7451fe85f425d/"^^xsd:anyURI ;
+    pfe:urlPDF "https://drive.google.com/file/d/1DFto4f3JzWRE9cgnTg1DBwM8uqTvQPSJ/view"^^xsd:anyURI .
+
+d:rapport_e1359befd78842b88306094319c86ab9 a pfe:RapportPFE ;
+    rdfs:label "Robustness Enhancement in Chatbot NLU Models via Adversarial attacks, Data Augmentation and Adversarial Training." ;
+    pfe:aPourMotCle d:mc_adversial-attacks,
+        d:mc_api,
+        d:mc_bert,
+        d:mc_chatbot,
+        d:mc_lstm,
+        d:mc_mlp,
+        d:mc_ner,
+        d:mc_nlp,
+        d:mc_nlu,
+        d:mc_pos,
+        d:mc_rnn,
+        d:mc_sr,
+        d:mc_xml ;
+    pfe:anneeCycle 3 ;
+    pfe:appartientAPromotion d:promo_2021 ;
+    pfe:langue "English" ;
+    pfe:realiseChez d:org_mascir ;
+    pfe:redigePar d:ing_ayoub-akennaf ;
+    pfe:resume "#" ;
+    pfe:titre "Robustness Enhancement in Chatbot NLU Models via Adversarial attacks, Data Augmentation and Adversarial Training." ;
+    pfe:urlFiche "https://esihub.net/reports/robustness-enhancement-in-chatbot-nlu-models-via-a-e1359befd78842b88306094319c86ab9/"^^xsd:anyURI ;
+    pfe:urlPDF "https://drive.google.com/file/d/1GuQBa_hOAbCM7JdFlgYLopS5TxhWMuP9/view"^^xsd:anyURI .
+
+d:rapport_ec22cfd0951f47cfaee68081ed06a85a a pfe:RapportPFE ;
+    rdfs:label "Automatisation de la gestion des courriers par la mise en place d’un système personnalisé à la Direction Régionale de l’Habitat et la Politique de la Ville Région FES-MEKNES" ;
+    pfe:aPourMotCle d:mc_mail-management-system,
+        d:mc_process-automation-and-dematerialization ;
+    pfe:anneeCycle 3 ;
+    pfe:appartientAPromotion d:promo_2021 ;
+    pfe:langue "French" ;
+    pfe:realiseChez d:org_direction-regionale-de-lhabitat-et-de-la-politique-de-la-ville-de-la-region-fes-meknes ;
+    pfe:redigePar d:ing_badria-qorchi ;
+    pfe:resume "# This report entitled “Automation of mail management by setting up a personalized system at the Regional Directorate of Housing and City Policy Region FES-MEKNES” is a presentation of our end of studies project, carried out within the regional department of housing and city policy. The region of Fes-Meknes, with a view to obtaining the diploma of Data and Knowledge Engineer from the Faculty of Information Sciences. The flow of incoming and outgoing letters from the DRHPV-RFM continues to increase on a daily basis. Its management is becoming more and more complex. Of course, there are several solutions for the IT market, unfortunately they are not completely adapted to the needs of the DRHPV-RFM. Our objective is therefore to design a solution that meets the expectations of managers in order to support them in better dematerializing mail management. To realize our application and achieve our goal, we first started by studying the existing solutions in the literature related to the subject in order to fully understand the problem. Then, we developed the design and modeling of our application to move on to the realization of our solution." ;
+    pfe:titre "Automatisation de la gestion des courriers par la mise en place d’un système personnalisé à la Direction Régionale de l’Habitat et la Politique de la Ville Région FES-MEKNES" ;
+    pfe:urlFiche "https://esihub.net/reports/automatisation-de-la-gestion-des-courriers-par-la--ec22cfd0951f47cfaee68081ed06a85a/"^^xsd:anyURI ;
+    pfe:urlPDF "https://drive.google.com/file/d/1GjEjFe_xE_RfBcDPfhNsX23w9cdx5utJ/view"^^xsd:anyURI .
+
+d:rapport_ecfab82ee6fb49cebc00a92b56cdd049 a pfe:RapportPFE ;
+    rdfs:label "Construction et l’analyse d’un graphe de connaissance biomédicale en utilisant les techniques de Deep learning" ;
+    pfe:aPourMotCle d:mc_bert,
+        d:mc_clinical-note,
+        d:mc_deep-learning,
+        d:mc_her,
+        d:mc_knowledge-graph,
+        d:mc_neo4j,
+        d:mc_semantic-search ;
+    pfe:anneeCycle 3 ;
+    pfe:appartientAPromotion d:promo_2021 ;
+    pfe:langue "French" ;
+    pfe:realiseChez d:org_ensias ;
+    pfe:redigePar d:ing_harnoune-ayoub ;
+    pfe:resume "# Data science is a multidisciplinary field that uses knowledge from the fields of mathematics, statistics and technology to study and evaluate data. It is a subject that deals with the identification, representation and extraction of meaningful information from data sources in order to use them for commercial or other purposes. In this context, the objective of this thesis is to propose a generic approach for the construction of a knowledge graph using Deep Learning techniques, through textual data in the format of clinical notes of people in order to analyze them. To meet this objective, we built a system that would automatically structure this data in a format that would allow doctors and patients to quickly find the information they need. Specifically, we built a named entity recognition model that would recognize entities such as drug, strength, duration, frequency, adverse drug reactions, reason for taking the drug, route of administration, and form. In addition, the model would also recognize the relationship between the drug and any other named entity. This would allow healthcare professionals to examine not only individual entities, but all relationships between them. It would also allow healthcare professionals to easily find relationships between a drug and clinical notes, so that these drugs can be closely monitored. And to showcase the work that has been done, we have set up a dissemination platform to make it easy to visualize the prediction results. Keywords: Deep Learning, knowledge graph, clinical note, BERT, HER, Semantic search, Neo4j, graph" ;
+    pfe:titre "Construction et l’analyse d’un graphe de connaissance biomédicale en utilisant les techniques de Deep learning" ;
+    pfe:urlFiche "https://esihub.net/reports/construction-et-lanalyse-dun-graphe-de-connaissa-ecfab82ee6fb49cebc00a92b56cdd049/"^^xsd:anyURI ;
+    pfe:urlPDF "https://drive.google.com/file/d/1lvLp1YLuzm3L6wTxXp3gadqyNSzQUvpZ/view"^^xsd:anyURI .
+
+d:rapport_f3376a2e1408492887fa0b97b11e5e74 a pfe:RapportPFE ;
+    rdfs:label "Analyse de sentiments des commentaires en Arabe classique et Dialecte Marocain : recommandation de livre et publications sur la covid-19." ;
+    pfe:aPourMotCle d:mc_modern-standard-arabic,
+        d:mc_natural-language-processing,
+        d:mc_sentiment-analysis ;
+    pfe:anneeCycle 3 ;
+    pfe:appartientAPromotion d:promo_2020 ;
+    pfe:langue "French" ;
+    pfe:realiseChez d:org_henceforth ;
+    pfe:redigePar d:ing_mohamed-guassim ;
+    pfe:resume "# The majority of brands and companies in different sectors are aware of the importance of the opinions expressed about their products and services. Monitoring their E-reputations, by analyzing a large number of publications and comments from social networks, is therefore the best solution to improve their image, propose new offers and promotions, conduct marketing campaigns and make the best decision at the best time to maximize their profit and minimize their expenses. It is in this context that the present report is written, and which addresses the Machine Learning approach to analysing the sentiments in comments written in Modern Standard Arabic or Moroccan Dialect. This work begins with the selection of a sdataset concerning the evaluation of books for Modern Standard Arabic as well as the manual annotation of a dataset of 18,959 comments on the subject of Covid-19 collected from Facebook publications in three categories (positive, negative or objective). We then pre-process and explore the textual comments for a better understanding of the dataset and its characteristics. Then, we present the steps performed to train and adapt the Machine Learning and Deep Learning models to classify these comments into 2 and 3 classes and then 5 classes for deeper analysis. As far as sentiment analysis is concerned, several researches have been carried out in order to be able to build adequate models. N-grams, Stemming and Light Stemming or the Stopwords removal are all combinations that have been tested. Experimental results have shown that Convolutional Neural Networks (CNN), Support Vector Machine (SVM) and Naive Bayes (NB) are efficient models that have given better results in sentiment analysis. We achieved 93% accuracy using the SVM model for a classification in 3 classes and 81% accuracy using the CNN model for a classification in 5 classes. While for a classification in 2 classes we achieved an accuracy of 93.7% using the NB model. These results are very satisfactory when compared with recent research that has used the same models for the same purpose." ;
+    pfe:titre "Analyse de sentiments des commentaires en Arabe classique et Dialecte Marocain : recommandation de livre et publications sur la covid-19." ;
+    pfe:urlFiche "https://esihub.net/reports/analyse-de-sentiments-des-commentaires-en-arabe-cl-f3376a2e1408492887fa0b97b11e5e74/"^^xsd:anyURI ;
+    pfe:urlPDF "https://drive.google.com/file/d/1z7WzE1r6qfKSC0piEhy22bqB0J9pS7yt/view"^^xsd:anyURI .
+
+d:rapport_f49d3d19760b4c0db4db68cb2d1e2dad a pfe:RapportPFE ;
+    rdfs:label "Développement d’une application décentralisée basée sur la blockchain pour la création, signature et vérification des documents" ;
+    pfe:aPourMotCle d:mc_angular,
+        d:mc_etheruem,
+        d:mc_hyperledger-fabric,
+        d:mc_jwt,
+        d:mc_mongodb,
+        d:mc_smart-contracts,
+        d:mc_spring-boot ;
+    pfe:anneeCycle 3 ;
+    pfe:appartientAPromotion d:promo_2021 ;
+    pfe:langue "English" ;
+    pfe:realiseChez d:org_smart-transformation ;
+    pfe:redigePar d:ing_omar-boudouar ;
+    pfe:resume "# ** This report presents the results of a four-month internship at Smart Transformation. This internship is a prerequisite to obtaining an Engineering degree diploma. The project took place within the Development team. The main objective of this project is to use the blockchain technology to develop a robust, cutting-edge tool capable of creating, signing, and verifying documents. This report depicts needs analysis, technical specifications, design, and development of the evolutions of DocCerts as well as the implemented results." ;
+    pfe:titre "Développement d’une application décentralisée basée sur la blockchain pour la création, signature et vérification des documents" ;
+    pfe:urlFiche "https://esihub.net/reports/d%C3%A9veloppement-dune-application-d%C3%A9centralis%C3%A9e-bas%C3%A9-f49d3d19760b4c0db4db68cb2d1e2dad/"^^xsd:anyURI ;
+    pfe:urlPDF "https://drive.google.com/file/d/1THFB4TsLIbJLPJiQdu6P7YIspvWPOsaC/view"^^xsd:anyURI .
+
+d:rapport_f92b5e5f22e24a92a3e64d6764647a9d a pfe:RapportPFE ;
+    rdfs:label "Intelligent cyber-security data lake: Construction d'un système de centralisation et de surveillance des logs hétérogènes et détection d'anomalies sur la base de modèles de deep learning" ;
+    pfe:aPourMotCle d:mc_anomaly,
+        d:mc_data-lake,
+        d:mc_deep-learning,
+        d:mc_elk-stack,
+        d:mc_log-analysis,
+        d:mc_log-management,
+        d:mc_nlp ;
+    pfe:anneeCycle 3 ;
+    pfe:appartientAPromotion d:promo_2021 ;
+    pfe:langue "French" ;
+    pfe:realiseChez d:org_atlas-cloud-services ;
+    pfe:redigePar d:ing_youssra-saadeddine ;
+    pfe:resume "# In an IT infrastructure, applications, network devices, operating systems and any programmable or intelligent device generate thousands of logs daily. Thanks to the analysis of these logs, malicious attacks, intruders and security vulnerabilities can be detected. This report summarizes the fruit of our work which aimed to build a cybersecurity Data Lake that can centralize and manage large amounts of logs with different formats based on the ELK Stack solution. We used filebeat and logstash for log collection and preprocessing, elasticsearch for indexing and log storage, Kibana for descriptive analysis and creation of dashboards, so we generated security alerts using logstash. With regard to the detection of anomalies we proposed an «AElog» model which is based on deep learning techniques, more precisely the trasformers and the CNNs. The results show the reliability of our model by providing predictions with attenuating performance levels over 99%. Keywords: log management, log analysis, data lake, ELK Stack, deep learning, NLP, anomaly detection, BERT, CNN" ;
+    pfe:titre "Intelligent cyber-security data lake: Construction d'un système de centralisation et de surveillance des logs hétérogènes et détection d'anomalies sur la base de modèles de deep learning" ;
+    pfe:urlFiche "https://esihub.net/reports/intelligent-cyber-security-data-lake-construction--f92b5e5f22e24a92a3e64d6764647a9d/"^^xsd:anyURI ;
+    pfe:urlPDF "https://drive.google.com/file/d/1EjAKCPuOV5TT6GV-nUxfjS9loqbOzLjR/view"^^xsd:anyURI .
+
+d:rapport_fe66713e49eb44498f89ae948abd2129 a pfe:RapportPFE ;
+    rdfs:label "Etude VRD Du Centre National de Football De MAAMOURA" ;
+    pfe:anneeCycle 3 ;
+    pfe:appartientAPromotion d:promo_2019 ;
+    pfe:langue "French" ;
+    pfe:redigePar d:ing_maryem-zaryouhi ;
+    pfe:resume "# ↑" ;
+    pfe:titre "Etude VRD Du Centre National de Football De MAAMOURA" ;
+    pfe:urlFiche "https://esihub.net/reports/etude-vrd-du-centre-national-de-football-de-maamou-fe66713e49eb44498f89ae948abd2129/"^^xsd:anyURI .
+
+<http://esi.ma/ontologie/pfe> a owl:Ontology ;
+    rdfs:label "Ontologie des mémoires et PFE de l'ESI"@fr ;
+    rdfs:comment "Modélise les rapports de PFE, leurs auteurs, encadrants, organisations d'accueil, mots-clés et domaines."@fr ;
+    owl:versionInfo "1.0" .
+
+pfe:Dom_Mobile a pfe:Domaine ;
+    rdfs:label "Développement mobile"@fr ;
+    pfe:sousDomaineDe pfe:Dom_GenieLogiciel .
+
+pfe:Dom_Securite a pfe:Domaine ;
+    rdfs:label "Sécurité informatique"@fr .
+
+pfe:OrganisationAccueil a owl:Class ;
+    rdfs:label "Organisation d'accueil"@fr ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf ( pfe:Organisation [ a owl:Restriction ;
+                        owl:onProperty pfe:accueille ;
+                        owl:someValuesFrom pfe:Memoire ] ) ] .
+
+pfe:RapportDataScience a owl:Class ;
+    rdfs:label "Rapport en science des données"@fr ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf ( pfe:RapportPFE [ a owl:Restriction ;
+                        owl:hasValue pfe:Dom_DataScience ;
+                        owl:onProperty pfe:appartientAuDomaine ] ) ] .
+
+pfe:RapportIA a owl:Class ;
+    rdfs:label "Rapport en intelligence artificielle"@fr ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf ( pfe:RapportPFE [ a owl:Restriction ;
+                        owl:hasValue pfe:Dom_IA ;
+                        owl:onProperty pfe:appartientAuDomaine ] ) ] .
+
+pfe:anneeCycle a owl:DatatypeProperty ;
+    rdfs:label "année du cycle"@fr ;
+    rdfs:domain pfe:Memoire ;
+    rdfs:range xsd:integer .
+
+pfe:anneePromotion a owl:DatatypeProperty ;
+    rdfs:label "année de promotion"@fr ;
+    rdfs:domain pfe:Promotion ;
+    rdfs:range xsd:gYear .
+
+pfe:appartientAPromotion a owl:ObjectProperty ;
+    rdfs:label "appartient à la promotion"@fr ;
+    rdfs:domain pfe:Memoire ;
+    rdfs:range pfe:Promotion .
+
+pfe:encadreExternePar a owl:ObjectProperty ;
+    rdfs:label "encadré (externe) par"@fr ;
+    rdfs:range pfe:EncadrantExterne ;
+    rdfs:subPropertyOf pfe:encadrePar .
+
+pfe:encadrePedagogiquePar a owl:ObjectProperty ;
+    rdfs:label "encadré pédagogiquement par"@fr ;
+    rdfs:range pfe:EncadrantPedagogique ;
+    rdfs:subPropertyOf pfe:encadrePar .
+
+pfe:langue a owl:DatatypeProperty ;
+    rdfs:label "langue"@fr ;
+    rdfs:domain pfe:Memoire ;
+    rdfs:range xsd:string .
+
+pfe:nbPages a owl:DatatypeProperty ;
+    rdfs:label "nombre de pages"@fr ;
+    rdfs:domain pfe:Memoire ;
+    rdfs:range xsd:integer .
+
+pfe:nomComplet a owl:DatatypeProperty ;
+    rdfs:label "nom complet"@fr ;
+    rdfs:domain pfe:Personne ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf foaf:name .
+
+pfe:resume a owl:DatatypeProperty ;
+    rdfs:label "résumé"@fr ;
+    rdfs:domain pfe:Memoire ;
+    rdfs:range xsd:string .
+
+pfe:titre a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "titre"@fr ;
+    rdfs:domain pfe:Memoire ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf dcterms:title .
+
+pfe:urlFiche a owl:DatatypeProperty ;
+    rdfs:label "URL de la fiche"@fr ;
+    rdfs:domain pfe:Memoire ;
+    rdfs:range xsd:anyURI .
+
+pfe:urlPDF a owl:DatatypeProperty ;
+    rdfs:label "URL du PDF"@fr ;
+    rdfs:domain pfe:Memoire ;
+    rdfs:range xsd:anyURI .
+
+d:ing_ayoub-akennaf a pfe:Ingenieur ;
+    pfe:nomComplet "Ayoub AKENNAF" .
+
+d:ing_ayoub-beloua a pfe:Ingenieur ;
+    pfe:nomComplet "Ayoub BELOUA" .
+
+d:ing_badria-qorchi a pfe:Ingenieur ;
+    pfe:nomComplet "Badria QORCHI" .
+
+d:ing_baraka-kaoutar a pfe:Ingenieur ;
+    pfe:nomComplet "BARAKA Kaoutar" .
+
+d:ing_bassma-yahia a pfe:Ingenieur ;
+    pfe:nomComplet "Bassma YAHIA" .
+
+d:ing_bencheikh-hanane a pfe:Ingenieur ;
+    pfe:nomComplet "BENCHEIKH Hanane" .
+
+d:ing_bouchra-bouziane a pfe:Ingenieur ;
+    pfe:nomComplet "Bouchra Bouziane" .
+
+d:ing_chaimae-ababou a pfe:Ingenieur ;
+    pfe:nomComplet "Chaimae ABABOU" .
+
+d:ing_doha-raissouni a pfe:Ingenieur ;
+    pfe:nomComplet "Doha Raissouni" .
+
+d:ing_elbouaaichi-nour-elhouda a pfe:Ingenieur ;
+    pfe:nomComplet "ELBOUAAICHI Nour-elhouda" .
+
+d:ing_fatima-ez-zahra-elghamrasni a pfe:Ingenieur ;
+    pfe:nomComplet "Fatima Ez-zahra ELGHAMRASNI" .
+
+d:ing_fatima-ezzahra-assanfe a pfe:Ingenieur ;
+    pfe:nomComplet "Fatima Ezzahra ASSANFE" .
+
+d:ing_fatima-zahra-bouskil a pfe:Ingenieur ;
+    pfe:nomComplet "Fatima Zahra BOUSKIL" .
+
+d:ing_ghizlane-bourahouat a pfe:Ingenieur ;
+    pfe:nomComplet "Ghizlane BOURAHOUAT" .
+
+d:ing_gueoual-chaimae a pfe:Ingenieur ;
+    pfe:nomComplet "GUEOUAL Chaimae" .
+
+d:ing_hajar-afilal a pfe:Ingenieur ;
+    pfe:nomComplet "Hajar AFILAL" .
+
+d:ing_hajar-naqachi a pfe:Ingenieur ;
+    pfe:nomComplet "Hajar NAQACHI" .
+
+d:ing_harnoune-ayoub a pfe:Ingenieur ;
+    pfe:nomComplet "HARNOUNE AYOUB" .
+
+d:ing_hasna-najmi a pfe:Ingenieur ;
+    pfe:nomComplet "Hasna NAJMI" .
+
+d:ing_ikram-iaich a pfe:Ingenieur ;
+    pfe:nomComplet "IKRAM IAICH" .
+
+d:ing_islame-kachade a pfe:Ingenieur ;
+    pfe:nomComplet "Islame KACHADE" .
+
+d:ing_kaoutar-aissaoui a pfe:Ingenieur ;
+    pfe:nomComplet "Kaoutar AISSAOUI" .
+
+d:ing_kerbal-ilyas a pfe:Ingenieur ;
+    pfe:nomComplet "KERBAL Ilyas" .
+
+d:ing_khadija-idmanssour a pfe:Ingenieur ;
+    pfe:nomComplet "Khadija IDMANSSOUR" .
+
+d:ing_khalid-kassi a pfe:Ingenieur ;
+    pfe:nomComplet "Khalid KASSI" .
+
+d:ing_khaoula-alaoui-belghiti a pfe:Ingenieur ;
+    pfe:nomComplet "Khaoula ALAOUI BELGHITI" .
+
+d:ing_layla-razzougui a pfe:Ingenieur ;
+    pfe:nomComplet "Layla RAZZOUGUI" .
+
+d:ing_majdouline-azhar a pfe:Ingenieur ;
+    pfe:nomComplet "Majdouline AZHAR" .
+
+d:ing_maryem-zaryouhi a pfe:Ingenieur ;
+    pfe:nomComplet "Maryem ZARYOUHI" .
+
+d:ing_meryam-naji a pfe:Ingenieur ;
+    pfe:nomComplet "Meryam NAJI" .
+
+d:ing_mohamed-guassim a pfe:Ingenieur ;
+    pfe:nomComplet "Mohamed Guassim" .
+
+d:ing_mohamed-zouhaoui a pfe:Ingenieur ;
+    pfe:nomComplet "Mohamed ZOUHAOUI" .
+
+d:ing_mohammed-oualouane a pfe:Ingenieur ;
+    pfe:nomComplet "Mohammed OUALOUANE" .
+
+d:ing_nabila-ounasser a pfe:Ingenieur ;
+    pfe:nomComplet "Nabila OUNASSER" .
+
+d:ing_naima-oubalouk a pfe:Ingenieur ;
+    pfe:nomComplet "Naima OUBALOUK" .
+
+d:ing_narjiss-elhamri a pfe:Ingenieur ;
+    pfe:nomComplet "Narjiss Elhamri" .
+
+d:ing_nour-eddine-zekaoui a pfe:Ingenieur ;
+    pfe:nomComplet "Nour Eddine ZEKAOUI" .
+
+d:ing_omar-boudouar a pfe:Ingenieur ;
+    pfe:nomComplet "Omar BOUDOUAR" .
+
+d:ing_oussama-baoui a pfe:Ingenieur ;
+    pfe:nomComplet "Oussama BAOUI" .
+
+d:ing_reda-abdou a pfe:Ingenieur ;
+    pfe:nomComplet "Reda ABDOU" .
+
+d:ing_rihab-esnoussi a pfe:Ingenieur ;
+    pfe:nomComplet "Rihab ESNOUSSI" .
+
+d:ing_samah-daoudi a pfe:Ingenieur ;
+    pfe:nomComplet "Samah DAOUDI" .
+
+d:ing_youssra-saadeddine a pfe:Ingenieur ;
+    pfe:nomComplet "Youssra SAADEDDINE" .
+
+d:mc_adversial-attacks a pfe:MotCle ;
+    rdfs:label "Adversial Attacks" .
+
+d:mc_agile a pfe:MotCle ;
+    rdfs:label "Agile" ;
+    pfe:indiqueDomaine pfe:Dom_GenieLogiciel .
+
+d:mc_ai a pfe:MotCle ;
+    rdfs:label "Ai" ;
+    pfe:indiqueDomaine pfe:Dom_IA .
+
+d:mc_analysis-algorithm a pfe:MotCle ;
+    rdfs:label "Analysis Algorithm" .
+
+d:mc_anomalies a pfe:MotCle ;
+    rdfs:label "Anomalies" .
+
+d:mc_anomaly a pfe:MotCle ;
+    rdfs:label "Anomaly" .
+
+d:mc_antigenic-sites a pfe:MotCle ;
+    rdfs:label "Antigenic Sites" .
+
+d:mc_api a pfe:MotCle ;
+    rdfs:label "Api" ;
+    pfe:indiqueDomaine pfe:Dom_Web .
+
+d:mc_artificial-intelligence a pfe:MotCle ;
+    rdfs:label "Artificial Intelligence" ;
+    pfe:indiqueDomaine pfe:Dom_IA .
+
+d:mc_attention a pfe:MotCle ;
+    rdfs:label "Attention" .
+
+d:mc_automatic-incident-responses a pfe:MotCle ;
+    rdfs:label "Automatic Incident Responses" .
+
+d:mc_automatic-responses a pfe:MotCle ;
+    rdfs:label "Automatic Responses" .
+
+d:mc_azure-devops a pfe:MotCle ;
+    rdfs:label "Azure Devops" ;
+    pfe:indiqueDomaine pfe:Dom_Cloud,
+        pfe:Dom_DevOps .
+
+d:mc_bank a pfe:MotCle ;
+    rdfs:label "Bank" .
+
+d:mc_based-content a pfe:MotCle ;
+    rdfs:label "Based Content" .
+
+d:mc_beto a pfe:MotCle ;
+    rdfs:label "Beto" .
+
+d:mc_bi a pfe:MotCle ;
+    rdfs:label "Bi" ;
+    pfe:indiqueDomaine pfe:Dom_BI .
+
+d:mc_bi-system a pfe:MotCle ;
+    rdfs:label "Bi System" ;
+    pfe:indiqueDomaine pfe:Dom_BI .
+
+d:mc_big-data a pfe:MotCle ;
+    rdfs:label "Big Data" ;
+    pfe:indiqueDomaine pfe:Dom_DataScience .
+
+d:mc_bilstm a pfe:MotCle ;
+    rdfs:label "Bilstm" .
+
+d:mc_blstm a pfe:MotCle ;
+    rdfs:label "Blstm" .
+
+d:mc_budget-monitoring a pfe:MotCle ;
+    rdfs:label "Budget Monitoring" .
+
+d:mc_chatbot a pfe:MotCle ;
+    rdfs:label "Chatbot" ;
+    pfe:indiqueDomaine pfe:Dom_NLP .
+
+d:mc_churn a pfe:MotCle ;
+    rdfs:label "Churn" .
+
+d:mc_ci-cd a pfe:MotCle ;
+    rdfs:label "Ci/Cd" ;
+    pfe:indiqueDomaine pfe:Dom_DevOps .
+
+d:mc_classification a pfe:MotCle ;
+    rdfs:label "Classification." ;
+    pfe:indiqueDomaine pfe:Dom_ML .
+
+d:mc_clinical-note a pfe:MotCle ;
+    rdfs:label "Clinical Note" .
+
+d:mc_clustering a pfe:MotCle ;
+    rdfs:label "Clustering" ;
+    pfe:indiqueDomaine pfe:Dom_ML .
+
+d:mc_cnn a pfe:MotCle ;
+    rdfs:label "Cnn" ;
+    pfe:indiqueDomaine pfe:Dom_DL .
+
+d:mc_cnn-convolutional-neural a pfe:MotCle ;
+    rdfs:label "Cnn Convolutional Neural" ;
+    pfe:indiqueDomaine pfe:Dom_DL .
+
+d:mc_collaboratif-filtering a pfe:MotCle ;
+    rdfs:label "Collaboratif Filtering" .
+
+d:mc_convolutional a pfe:MotCle ;
+    rdfs:label "Convolutional" .
+
+d:mc_convolutional-neural-network-cnn a pfe:MotCle ;
+    rdfs:label "Convolutional Neural Network (Cnn)" ;
+    pfe:indiqueDomaine pfe:Dom_DL .
+
+d:mc_data-lake a pfe:MotCle ;
+    rdfs:label "Data Lake" .
+
+d:mc_datamart a pfe:MotCle ;
+    rdfs:label "Datamart" .
+
+d:mc_decision a pfe:MotCle ;
+    rdfs:label "Decision" .
+
+d:mc_deep a pfe:MotCle ;
+    rdfs:label "Deep" .
+
+d:mc_devops a pfe:MotCle ;
+    rdfs:label "Devops" ;
+    pfe:indiqueDomaine pfe:Dom_DevOps .
+
+d:mc_digital-ocean a pfe:MotCle ;
+    rdfs:label "Digital Ocean" .
+
+d:mc_django a pfe:MotCle ;
+    rdfs:label "Django" ;
+    pfe:indiqueDomaine pfe:Dom_Web .
+
+d:mc_e-reputation a pfe:MotCle ;
+    rdfs:label "E-Reputation" .
+
+d:mc_elk-stack a pfe:MotCle ;
+    rdfs:label "Elk Stack" .
+
+d:mc_epidemiology a pfe:MotCle ;
+    rdfs:label "Epidemiology" .
+
+d:mc_erp a pfe:MotCle ;
+    rdfs:label "Erp" .
+
+d:mc_etheruem a pfe:MotCle ;
+    rdfs:label "Etheruem" .
+
+d:mc_etl a pfe:MotCle ;
+    rdfs:label "Etl" ;
+    pfe:indiqueDomaine pfe:Dom_BI .
+
+d:mc_extraction a pfe:MotCle ;
+    rdfs:label "Extraction" .
+
+d:mc_face-matching a pfe:MotCle ;
+    rdfs:label "Face Matching" .
+
+d:mc_firebase a pfe:MotCle ;
+    rdfs:label "Firebase" ;
+    pfe:indiqueDomaine pfe:Dom_Cloud .
+
+d:mc_generative-adversarial-networks a pfe:MotCle ;
+    rdfs:label "Generative Adversarial Networks" ;
+    pfe:indiqueDomaine pfe:Dom_IA .
+
+d:mc_generative-antagonistic-networks a pfe:MotCle ;
+    rdfs:label "Generative Antagonistic Networks" ;
+    pfe:indiqueDomaine pfe:Dom_IA .
+
+d:mc_google-cloud-platform a pfe:MotCle ;
+    rdfs:label "Google Cloud Platform" ;
+    pfe:indiqueDomaine pfe:Dom_Cloud .
+
+d:mc_graph a pfe:MotCle ;
+    rdfs:label "Graph" .
+
+d:mc_graph-convultional-neural a pfe:MotCle ;
+    rdfs:label "Graph Convultional Neural" ;
+    pfe:indiqueDomaine pfe:Dom_DL .
+
+d:mc_graph-neural-networks a pfe:MotCle ;
+    rdfs:label "Graph Neural Networks" ;
+    pfe:indiqueDomaine pfe:Dom_DL .
+
+d:mc_h9n2 a pfe:MotCle ;
+    rdfs:label "H9n2" .
+
+d:mc_health-care a pfe:MotCle ;
+    rdfs:label "Health Care" .
+
+d:mc_hemagglutinin-sequence a pfe:MotCle ;
+    rdfs:label "Hemagglutinin Sequence" .
+
+d:mc_her a pfe:MotCle ;
+    rdfs:label "Her" .
+
+d:mc_hierarchical-attention-network a pfe:MotCle ;
+    rdfs:label "Hierarchical Attention Network" .
+
+d:mc_highway-traffic-prediction a pfe:MotCle ;
+    rdfs:label "Highway Traffic Prediction" ;
+    pfe:indiqueDomaine pfe:Dom_ML .
+
+d:mc_hyperledger-fabric a pfe:MotCle ;
+    rdfs:label "Hyperledger Fabric" .
+
+d:mc_ibm-cognos a pfe:MotCle ;
+    rdfs:label "Ibm Cognos" .
+
+d:mc_incose a pfe:MotCle ;
+    rdfs:label "Incose" .
+
+d:mc_industry-4-0 a pfe:MotCle ;
+    rdfs:label "Industry 4.0" .
+
+d:mc_informatica a pfe:MotCle ;
+    rdfs:label "Informatica" .
+
+d:mc_insurance-fraud a pfe:MotCle ;
+    rdfs:label "Insurance Fraud" .
+
+d:mc_jwt a pfe:MotCle ;
+    rdfs:label "Jwt" .
+
+d:mc_knowledge-graph a pfe:MotCle ;
+    rdfs:label "Knowledge Graph" .
+
+d:mc_kpi a pfe:MotCle ;
+    rdfs:label "Kpi" .
+
+d:mc_kpis a pfe:MotCle ;
+    rdfs:label "Kpis" .
+
+d:mc_log-analysis a pfe:MotCle ;
+    rdfs:label "Log Analysis" .
+
+d:mc_log-management a pfe:MotCle ;
+    rdfs:label "Log Management" .
+
+d:mc_loyalty a pfe:MotCle ;
+    rdfs:label "Loyalty" .
+
+d:mc_machine a pfe:MotCle ;
+    rdfs:label "Machine" .
+
+d:mc_mail-management-system a pfe:MotCle ;
+    rdfs:label "Mail Management System" .
+
+d:mc_ministry-of-health a pfe:MotCle ;
+    rdfs:label "Ministry of Health" .
+
+d:mc_mlp a pfe:MotCle ;
+    rdfs:label "Mlp" .
+
+d:mc_modern-standard-arabic a pfe:MotCle ;
+    rdfs:label "Modern Standard Arabic" .
+
+d:mc_mongodb a pfe:MotCle ;
+    rdfs:label "Mongodb" .
+
+d:mc_morocco a pfe:MotCle ;
+    rdfs:label "Morocco" .
+
+d:mc_multi-task-learning a pfe:MotCle ;
+    rdfs:label "Multi-Task Learning" .
+
+d:mc_multivariate-time a pfe:MotCle ;
+    rdfs:label "Multivariate Time" .
+
+d:mc_natural a pfe:MotCle ;
+    rdfs:label "Natural" .
+
+d:mc_natural-language-interface a pfe:MotCle ;
+    rdfs:label "Natural Language Interface" ;
+    pfe:indiqueDomaine pfe:Dom_NLP .
+
+d:mc_neo4j a pfe:MotCle ;
+    rdfs:label "Neo4j" .
+
+d:mc_ner a pfe:MotCle ;
+    rdfs:label "Ner" .
+
+d:mc_nlu a pfe:MotCle ;
+    rdfs:label "Nlu" .
+
+d:mc_object-recognition a pfe:MotCle ;
+    rdfs:label "Object Recognition" .
+
+d:mc_ontologies a pfe:MotCle ;
+    rdfs:label "Ontologies" .
+
+d:mc_ontology a pfe:MotCle ;
+    rdfs:label "Ontology" .
+
+d:mc_opinion-mining a pfe:MotCle ;
+    rdfs:label "Opinion Mining" .
+
+d:mc_outliers a pfe:MotCle ;
+    rdfs:label "Outliers" .
+
+d:mc_pgql a pfe:MotCle ;
+    rdfs:label "Pgql" .
+
+d:mc_pos a pfe:MotCle ;
+    rdfs:label "Pos" .
+
+d:mc_power-consumption a pfe:MotCle ;
+    rdfs:label "Power Consumption" .
+
+d:mc_pre-processing a pfe:MotCle ;
+    rdfs:label "Pre-Processing" .
+
+d:mc_predective-maintenance a pfe:MotCle ;
+    rdfs:label "Predective Maintenance" .
+
+d:mc_press-releases a pfe:MotCle ;
+    rdfs:label "Press Releases" .
+
+d:mc_process-automation-and-dematerialization a pfe:MotCle ;
+    rdfs:label "Process Automation and Dematerialization." .
+
+d:mc_quality-inspection a pfe:MotCle ;
+    rdfs:label "Quality Inspection" ;
+    pfe:indiqueDomaine pfe:Dom_GenieLogiciel .
+
+d:mc_query-analysis a pfe:MotCle ;
+    rdfs:label "Query Analysis" .
+
+d:mc_question-answering a pfe:MotCle ;
+    rdfs:label "Question-Answering" .
+
+d:mc_railway-incidents a pfe:MotCle ;
+    rdfs:label "Railway Incidents" .
+
+d:mc_react a pfe:MotCle ;
+    rdfs:label "React" ;
+    pfe:indiqueDomaine pfe:Dom_Web .
+
+d:mc_real-time-object-detection a pfe:MotCle ;
+    rdfs:label "Real-Time Object Detection" ;
+    pfe:indiqueDomaine pfe:Dom_Vision .
+
+d:mc_recommendation-system a pfe:MotCle ;
+    rdfs:label "Recommendation System" .
+
+d:mc_reporting a pfe:MotCle ;
+    rdfs:label "Reporting" .
+
+d:mc_requirements a pfe:MotCle ;
+    rdfs:label "Requirements" ;
+    pfe:indiqueDomaine pfe:Dom_GenieLogiciel .
+
+d:mc_requirements-engineering a pfe:MotCle ;
+    rdfs:label "Requirements Engineering" ;
+    pfe:indiqueDomaine pfe:Dom_GenieLogiciel .
+
+d:mc_requirements-validation a pfe:MotCle ;
+    rdfs:label "Requirements Validation" ;
+    pfe:indiqueDomaine pfe:Dom_GenieLogiciel .
+
+d:mc_rfm-segmentation a pfe:MotCle ;
+    rdfs:label "Rfm Segmentation" .
+
+d:mc_risk a pfe:MotCle ;
+    rdfs:label "Risk" .
+
+d:mc_rnn a pfe:MotCle ;
+    rdfs:label "Rnn" .
+
+d:mc_saas a pfe:MotCle ;
+    rdfs:label "Saas" ;
+    pfe:indiqueDomaine pfe:Dom_Web .
+
+d:mc_safar-flyer a pfe:MotCle ;
+    rdfs:label "Safar Flyer" .
+
+d:mc_sap-bo a pfe:MotCle ;
+    rdfs:label "Sap Bo" .
+
+d:mc_sap-bw a pfe:MotCle ;
+    rdfs:label "Sap Bw" .
+
+d:mc_sap-r-3 a pfe:MotCle ;
+    rdfs:label "Sap R\\3" .
+
+d:mc_scoring a pfe:MotCle ;
+    rdfs:label "Scoring" .
+
+d:mc_segmentation a pfe:MotCle ;
+    rdfs:label "Segmentation" .
+
+d:mc_semantic-analysis a pfe:MotCle ;
+    rdfs:label "Semantic Analysis" .
+
+d:mc_semantic-search a pfe:MotCle ;
+    rdfs:label "Semantic Search" .
+
+d:mc_sentiment-analysis a pfe:MotCle ;
+    rdfs:label "Sentiment Analysis" ;
+    pfe:indiqueDomaine pfe:Dom_NLP .
+
+d:mc_sewer-networks a pfe:MotCle ;
+    rdfs:label "Sewer Networks" .
+
+d:mc_short-text a pfe:MotCle ;
+    rdfs:label "Short Text" .
+
+d:mc_smart-contracts a pfe:MotCle ;
+    rdfs:label "Smart Contracts" .
+
+d:mc_social-networks a pfe:MotCle ;
+    rdfs:label "Social Networks." .
+
+d:mc_software-as-a-service a pfe:MotCle ;
+    rdfs:label "Software-as-a-Service" .
+
+d:mc_spark a pfe:MotCle ;
+    rdfs:label "Spark" ;
+    pfe:indiqueDomaine pfe:Dom_DataScience .
+
+d:mc_spring-boot a pfe:MotCle ;
+    rdfs:label "Spring Boot" ;
+    pfe:indiqueDomaine pfe:Dom_Web .
+
+d:mc_spring-xd a pfe:MotCle ;
+    rdfs:label "Spring Xd" ;
+    pfe:indiqueDomaine pfe:Dom_Web .
+
+d:mc_sql-server a pfe:MotCle ;
+    rdfs:label "Sql Server" .
+
+d:mc_sr a pfe:MotCle ;
+    rdfs:label "Sr" .
+
+d:mc_text-data a pfe:MotCle ;
+    rdfs:label "Text Data" .
+
+d:mc_time-series a pfe:MotCle ;
+    rdfs:label "Time Series" .
+
+d:mc_tourism a pfe:MotCle ;
+    rdfs:label "Tourism" .
+
+d:mc_typescript a pfe:MotCle ;
+    rdfs:label "Typescript" .
+
+d:mc_univariate a pfe:MotCle ;
+    rdfs:label "Univariate" .
+
+d:mc_vis-nir-spectroscopy a pfe:MotCle ;
+    rdfs:label "Vis-Nir Spectroscopy" .
+
+d:mc_web-development a pfe:MotCle ;
+    rdfs:label "Web Development" ;
+    pfe:indiqueDomaine pfe:Dom_Web .
+
+d:mc_xml a pfe:MotCle ;
+    rdfs:label "Xml" .
+
+d:mc_yolo a pfe:MotCle ;
+    rdfs:label "Yolo" ;
+    pfe:indiqueDomaine pfe:Dom_Vision .
+
+d:org_al-omrane a pfe:Entreprise ;
+    rdfs:label "Al omrane" .
+
+d:org_amee-agence-marocaine-pour-lefficacite-energetique a pfe:Entreprise ;
+    rdfs:label "amee - Agence Marocaine Pour L’Efficacité Energétique" .
+
+d:org_amendis a pfe:Entreprise ;
+    rdfs:label "Amendis" .
+
+d:org_atlas-cloud-services a pfe:Entreprise ;
+    rdfs:label "Atlas Cloud Services" .
+
+d:org_avaliance a pfe:Entreprise ;
+    rdfs:label "Avaliance" .
+
+d:org_berexia-conseil a pfe:Entreprise ;
+    rdfs:label "BEREXIA Conseil" .
+
+d:org_berger-levrault a pfe:Entreprise ;
+    rdfs:label "Berger Levrault" .
+
+d:org_caisse-marocaine-des-retraites a pfe:Entreprise ;
+    rdfs:label "Caisse Marocaine des Retraites" .
+
+d:org_cdg a pfe:Entreprise ;
+    rdfs:label "CDG" .
+
+d:org_devoteam a pfe:Entreprise ;
+    rdfs:label "devoteam" .
+
+d:org_digimental a pfe:Entreprise ;
+    rdfs:label "Digimental" .
+
+d:org_editinfo-it a pfe:Entreprise ;
+    rdfs:label "EditInfo-IT" .
+
+d:org_exvivo a pfe:Entreprise ;
+    rdfs:label "EXVIVO" .
+
+d:org_grupo-avalon a pfe:Entreprise ;
+    rdfs:label "GRUPO AVALON" .
+
+d:org_hds-systems a pfe:Entreprise ;
+    rdfs:label "HDS Systems" .
+
+d:org_henceforth a pfe:Entreprise ;
+    rdfs:label "HENCEFORTH" .
+
+d:org_iav a pfe:Entreprise ;
+    rdfs:label "IAV" .
+
+d:org_imperium-media a pfe:Entreprise ;
+    rdfs:label "Imperium media" .
+
+d:org_le-ministere-de-la-justice-le-conseil-superieur-de-la-magistrature-cour-de-cassation a pfe:Entreprise ;
+    rdfs:label "Le ministère de la Justice Le Conseil supérieur de la magistrature Cour de cassation" .
+
+d:org_lear-corporation-engineering a pfe:Entreprise ;
+    rdfs:label "Lear Corporation Engineering" .
+
+d:org_ministere-de-la-sante a pfe:Entreprise ;
+    rdfs:label "Ministère de la Santé" .
+
+d:org_ministere-du-tourisme a pfe:Entreprise ;
+    rdfs:label "Ministère du Tourisme" .
+
+d:org_oracle-labs a pfe:Entreprise ;
+    rdfs:label "Oracle Labs" .
+
+d:org_royal-air-maroc a pfe:Entreprise ;
+    rdfs:label "Royal Air Maroc" .
+
+d:org_smart-transformation a pfe:Entreprise ;
+    rdfs:label "Smart Transformation" .
+
+d:org_societe-generale a pfe:Entreprise ;
+    rdfs:label "Société générale" .
+
+d:org_soft-center a pfe:Entreprise ;
+    rdfs:label "SOFT CENTER" .
+
+d:org_sqli-digital-experience a pfe:Entreprise ;
+    rdfs:label "SQLI Digital Experience" .
+
+d:org_umanis a pfe:Entreprise ;
+    rdfs:label "UMANIS" .
+
+d:org_veolia a pfe:Entreprise ;
+    rdfs:label "Veolia" .
+
+d:promo_2016 a pfe:Promotion ;
+    pfe:anneePromotion "2016"^^xsd:gYear .
+
+d:promo_2017 a pfe:Promotion ;
+    pfe:anneePromotion "2017"^^xsd:gYear .
+
+d:promo_2022 a pfe:Promotion ;
+    pfe:anneePromotion "2022"^^xsd:gYear .
+
+pfe:EncadrantExterne a owl:Class ;
+    rdfs:label "Encadrant externe"@fr ;
+    rdfs:subClassOf pfe:Encadrant .
+
+pfe:EncadrantPedagogique a owl:Class ;
+    rdfs:label "Encadrant pédagogique"@fr ;
+    rdfs:subClassOf pfe:Encadrant .
+
+pfe:EtablissementEnseignement a owl:Class ;
+    rdfs:label "Établissement d'enseignement"@fr ;
+    rdfs:subClassOf pfe:Organisation .
+
+pfe:aPourMotCle a owl:ObjectProperty ;
+    rdfs:label "a pour mot-clé"@fr ;
+    rdfs:domain pfe:Memoire ;
+    rdfs:range pfe:MotCle .
+
+pfe:aRedige a owl:ObjectProperty ;
+    rdfs:label "a rédigé"@fr .
+
+pfe:encadre a owl:ObjectProperty ;
+    rdfs:label "encadre"@fr .
+
+pfe:indiqueDomaine a owl:ObjectProperty ;
+    rdfs:label "indique le domaine"@fr ;
+    rdfs:domain pfe:MotCle ;
+    rdfs:range pfe:Domaine .
+
+pfe:realiseChez a owl:ObjectProperty ;
+    rdfs:label "réalisé chez"@fr ;
+    rdfs:domain pfe:Memoire ;
+    rdfs:range pfe:Organisation ;
+    owl:inverseOf pfe:accueille .
+
+pfe:redigePar a owl:ObjectProperty ;
+    rdfs:label "rédigé par"@fr ;
+    rdfs:domain pfe:Memoire ;
+    rdfs:range pfe:Ingenieur ;
+    owl:inverseOf pfe:aRedige .
+
+pfe:sousDomaineDe a owl:ObjectProperty,
+        owl:TransitiveProperty ;
+    rdfs:label "sous-domaine de"@fr ;
+    rdfs:domain pfe:Domaine ;
+    rdfs:range pfe:Domaine .
+
+d:ing_asmae-el-aouyed a pfe:Ingenieur ;
+    pfe:nomComplet "ASMAE EL AOUYED",
+        "Asmae El Aouyed" .
+
+d:mc_active-learning a pfe:MotCle ;
+    rdfs:label "Active Learning" .
+
+d:mc_angular a pfe:MotCle ;
+    rdfs:label "Angular" ;
+    pfe:indiqueDomaine pfe:Dom_Web .
+
+d:mc_automation a pfe:MotCle ;
+    rdfs:label "Automation" .
+
+d:mc_data a pfe:MotCle ;
+    rdfs:label "Data" .
+
+d:mc_data-science a pfe:MotCle ;
+    rdfs:label "Data Science" ;
+    pfe:indiqueDomaine pfe:Dom_DataScience .
+
+d:mc_datawarehouse a pfe:MotCle ;
+    rdfs:label "Datawarehouse" .
+
+d:mc_hybrid-models a pfe:MotCle ;
+    rdfs:label "Hybrid Models" .
+
+d:mc_lda a pfe:MotCle ;
+    rdfs:label "Lda" ;
+    pfe:indiqueDomaine pfe:Dom_NLP .
+
+d:mc_lstm a pfe:MotCle ;
+    rdfs:label "Lstm" ;
+    pfe:indiqueDomaine pfe:Dom_DL .
+
+d:mc_monitoring-system a pfe:MotCle ;
+    rdfs:label "Monitoring System" .
+
+d:mc_natural-language-processing a pfe:MotCle ;
+    rdfs:label "Natural Language Processing" ;
+    pfe:indiqueDomaine pfe:Dom_NLP .
+
+d:mc_ocr a pfe:MotCle ;
+    rdfs:label "Ocr" .
+
+d:mc_prediction a pfe:MotCle ;
+    rdfs:label "Prediction" ;
+    pfe:indiqueDomaine pfe:Dom_ML .
+
+d:mc_presentation a pfe:MotCle ;
+    rdfs:label "Presentation" .
+
+d:mc_python a pfe:MotCle ;
+    rdfs:label "Python" .
+
+d:org_autoroutes-du-maroc a pfe:Entreprise ;
+    rdfs:label "Autoroutes du Maroc" .
+
+d:org_direction-regionale-de-lhabitat-et-de-la-politique-de-la-ville-de-la-region-fes-meknes a pfe:Entreprise ;
+    rdfs:label "Direction Régionale de l’Habitat et de la Politique de la Ville de la Région Fès- Meknès" .
+
+d:org_ensias a pfe:Entreprise ;
+    rdfs:label "ENSIAS" .
+
+d:org_mascir a pfe:Entreprise ;
+    rdfs:label "MASciR" .
+
+d:org_ocp a pfe:Entreprise ;
+    rdfs:label "OCP" .
+
+d:org_oncf a pfe:Entreprise ;
+    rdfs:label "ONCF" .
+
+d:org_syntechnologie a pfe:Entreprise ;
+    rdfs:label "Syntechnologie" .
+
+d:org_universite-mohamed-v-de-rabat-institut-scientifique a pfe:EtablissementEnseignement ;
+    rdfs:label "Université Mohamed V de Rabat - Institut Scientifique" .
+
+d:promo_2018 a pfe:Promotion ;
+    pfe:anneePromotion "2018"^^xsd:gYear .
+
+pfe:Document a owl:Class ;
+    rdfs:label "Document"@fr .
+
+pfe:accueille a owl:ObjectProperty ;
+    rdfs:label "accueille"@fr .
+
+pfe:encadrePar a owl:ObjectProperty ;
+    rdfs:label "encadré par"@fr ;
+    rdfs:domain pfe:Memoire ;
+    rdfs:range pfe:Encadrant ;
+    owl:inverseOf pfe:encadre .
+
+d:mc_bert a pfe:MotCle ;
+    rdfs:label "Bert" ;
+    pfe:indiqueDomaine pfe:Dom_DL .
+
+d:mc_opinion-analysis a pfe:MotCle ;
+    rdfs:label "Opinion Analysis" .
+
+pfe:Dom_DevOps a pfe:Domaine ;
+    rdfs:label "DevOps"@fr ;
+    pfe:sousDomaineDe pfe:Dom_GenieLogiciel .
+
+pfe:Dom_Vision a pfe:Domaine ;
+    rdfs:label "Vision par ordinateur"@fr ;
+    pfe:sousDomaineDe pfe:Dom_IA .
+
+pfe:appartientAuDomaine a owl:ObjectProperty ;
+    rdfs:label "appartient au domaine"@fr ;
+    rdfs:domain pfe:Memoire ;
+    rdfs:range pfe:Domaine ;
+    owl:propertyChainAxiom ( pfe:appartientAuDomaine pfe:sousDomaineDe ),
+        ( pfe:aPourMotCle pfe:indiqueDomaine ) .
+
+pfe:Dom_Cloud a pfe:Domaine ;
+    rdfs:label "Cloud computing"@fr .
+
+pfe:Encadrant a owl:Class ;
+    rdfs:label "Encadrant"@fr ;
+    rdfs:subClassOf pfe:Personne .
+
+pfe:Personne a owl:Class ;
+    rdfs:label "Personne"@fr ;
+    rdfs:subClassOf foaf:Person .
+
+d:mc_nlp a pfe:MotCle ;
+    rdfs:label "Nlp" ;
+    pfe:indiqueDomaine pfe:Dom_NLP .
+
+pfe:Organisation a owl:Class ;
+    rdfs:label "Organisation"@fr .
+
+pfe:Dom_BI a pfe:Domaine ;
+    rdfs:label "Business Intelligence"@fr ;
+    pfe:sousDomaineDe pfe:Dom_DataScience .
+
+pfe:Dom_DataScience a pfe:Domaine ;
+    rdfs:label "Science des données"@fr .
+
+pfe:Dom_NLP a pfe:Domaine ;
+    rdfs:label "Traitement du langage naturel"@fr ;
+    pfe:sousDomaineDe pfe:Dom_IA .
+
+pfe:Dom_GenieLogiciel a pfe:Domaine ;
+    rdfs:label "Génie logiciel"@fr .
+
+pfe:Dom_IA a pfe:Domaine ;
+    rdfs:label "Intelligence artificielle"@fr .
+
+pfe:Dom_Web a pfe:Domaine ;
+    rdfs:label "Développement web"@fr ;
+    pfe:sousDomaineDe pfe:Dom_GenieLogiciel .
+
+d:promo_2020 a pfe:Promotion ;
+    pfe:anneePromotion "2020"^^xsd:gYear .
+
+pfe:Dom_DL a pfe:Domaine ;
+    rdfs:label "Deep Learning"@fr ;
+    pfe:sousDomaineDe pfe:Dom_ML .
+
+pfe:Dom_ML a pfe:Domaine ;
+    rdfs:label "Machine Learning"@fr ;
+    pfe:sousDomaineDe pfe:Dom_IA .
+
+pfe:Promotion a owl:Class ;
+    rdfs:label "Promotion"@fr .
+
+d:promo_2019 a pfe:Promotion ;
+    pfe:anneePromotion "2019"^^xsd:gYear .
+
+d:mc_machine-learning a pfe:MotCle ;
+    rdfs:label "Machine Learning" ;
+    pfe:indiqueDomaine pfe:Dom_ML .
+
+pfe:Memoire a owl:Class ;
+    rdfs:label "Mémoire"@fr ;
+    rdfs:subClassOf pfe:Document .
+
+d:mc_deep-learning a pfe:MotCle ;
+    rdfs:label "Deep Learning" ;
+    pfe:indiqueDomaine pfe:Dom_DL .
+
+d:promo_2021 a pfe:Promotion ;
+    pfe:anneePromotion "2021"^^xsd:gYear .
+
+pfe:Domaine a owl:Class ;
+    rdfs:label "Domaine"@fr .
+
+pfe:Entreprise a owl:Class ;
+    rdfs:label "Entreprise"@fr ;
+    rdfs:subClassOf pfe:Organisation .
+
+pfe:Ingenieur a owl:Class ;
+    rdfs:label "Ingénieur (auteur)"@fr ;
+    rdfs:subClassOf pfe:Personne ;
+    owl:disjointWith pfe:Encadrant .
+
+pfe:RapportPFE a owl:Class ;
+    rdfs:label "Rapport de PFE"@fr ;
+    rdfs:comment "Rapport de projet de fin d'études (3e année du cycle ingénieur)."@fr ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:cardinality "1"^^xsd:nonNegativeInteger ;
+            owl:onProperty pfe:redigePar ],
+        [ a owl:Restriction ;
+            owl:minCardinality "1"^^xsd:nonNegativeInteger ;
+            owl:onProperty pfe:realiseChez ],
+        pfe:Memoire .
+
+pfe:MotCle a owl:Class ;
+    rdfs:label "Mot-clé"@fr .
+
+[] a owl:AllDisjointClasses ;
+    owl:members ( pfe:Document pfe:Personne pfe:Organisation pfe:Domaine pfe:MotCle pfe:Promotion ) .
+

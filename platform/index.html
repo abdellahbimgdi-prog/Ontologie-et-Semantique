@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Catalogue des PFE de l'ESI</title>
+<meta name="claude:search" content="Plateforme web pour parcourir et organiser les mémoires et rapports de PFE d'une école d'ingénieurs : catalogue filtrable, arbre des domaines issu d'une ontologie OWL, statistiques en barres, graphe organisations-domaines et requêtes SPARQL à copier. Se charge avec un fichier platform_data.json. Aussi appelé annuaire de rapports ou portail de mémoires.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* Plan : ardoise froide + un seul bleu de données ; liste dense, lecture rapide.
+   Mise en page : en-tête fixe, onglets, filtres à gauche, résultats à droite. */
+:root{
+  --surface:#ffffff; --surface-2:#f3f5f8; --line:#dde2ea; --ink:#191c22; --ink-2:#5b6370;
+  --series:#257de0; --link:#1a62b3; --focus:#1a62b3; --chip:#e8eef7; --ok:#0b7a3b;
+  --font-body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --font-mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --surface:#15181d; --surface-2:#1d2128; --line:#2c323c; --ink:#eceef2; --ink-2:#9aa3b0;
+    --series:#338ced; --link:#7db6f5; --focus:#7db6f5; --chip:#232a36; --ok:#4cc27c; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --surface:#15181d; --surface-2:#1d2128; --line:#2c323c; --ink:#eceef2; --ink-2:#9aa3b0;
+  --series:#338ced; --link:#7db6f5; --focus:#7db6f5; --chip:#232a36; --ok:#4cc27c; color-scheme:dark;
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--surface);color:var(--ink);font:15px/1.5 var(--font-body);-webkit-text-size-adjust:100%}
+a{color:var(--link)}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+h1,h2,h3{text-wrap:balance;margin:0}
+.wrap{max-width:1200px;margin:0 auto;padding:0 20px}
+</style>
+</head>
+<body>
+
+<header class="top">
+<style>
+.top{position:sticky;top:0;z-index:20;background:var(--surface);border-bottom:1px solid var(--line)}
+.top-row{display:flex;gap:16px;align-items:center;justify-content:space-between;padding:12px 0;flex-wrap:wrap}
+.brand{display:flex;flex-direction:column}
+.brand h1{font-size:19px;font-weight:600;letter-spacing:-.01em}
+.brand span{font-size:13px;color:var(--ink-2)}
+.src{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.pill{font-size:12px;padding:3px 10px;border-radius:999px;border:1px solid var(--line);background:var(--surface-2);color:var(--ink-2)}
+.pill.demo{border-color:var(--series);color:var(--link)}
+.pill.live{border-color:var(--ok);color:var(--ok)}
+.btn{border:1px solid var(--line);background:var(--surface);padding:6px 12px;border-radius:6px;cursor:pointer;font-size:13px}
+.btn:hover{background:var(--surface-2)}
+.btn.primary{background:var(--series);border-color:var(--series);color:#fff}
+.btn.primary:hover{filter:brightness(.95)}
+nav.tabs{display:flex;gap:4px;overflow-x:auto;padding-bottom:0}
+nav.tabs a{padding:9px 14px;text-decoration:none;color:var(--ink-2);border-bottom:2px solid transparent;white-space:nowrap;font-weight:500;font-size:14px}
+nav.tabs a:hover{color:var(--ink)}
+nav.tabs a[aria-current="page"]{color:var(--ink);border-bottom-color:var(--series)}
+</style>
+<div class="wrap">
+  <div class="top-row">
+    <div class="brand"><h1>Mémoires et PFE de l'ESI</h1><span>Catalogue organisé par ontologie : domaines, organisations, encadrants</span></div>
+    <div class="src">
+      <span id="src-pill" class="pill demo">Données de démonstration</span>
+      <button class="btn primary" id="load-btn" type="button">Charger platform_data.json</button>
+      <input type="file" id="file-in" accept=".json,application/json" hidden>
+    </div>
+  </div>
+  <nav class="tabs" aria-label="Sections">
+    <a href="#catalogue" data-tab="catalogue">Catalogue</a>
+    <a href="#domaines" data-tab="domaines">Domaines</a>
+    <a href="#statistiques" data-tab="statistiques">Statistiques</a>
+    <a href="#relations" data-tab="relations">Relations</a>
+    <a href="#requetes" data-tab="requetes">Requêtes SPARQL</a>
+  </nav>
+</div>
+</header>
+
+<main class="wrap">
+<style>
+main{padding-bottom:60px}
+.banner{margin:16px 0 0;padding:10px 14px;border:1px dashed var(--line);border-radius:8px;background:var(--surface-2);font-size:13.5px;color:var(--ink-2)}
+.banner.err{border-color:#c43b3b;color:#c43b3b}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:18px 0}
+.tile{padding:12px 14px;border:1px solid var(--line);border-radius:8px;background:var(--surface)}
+.tile b{display:block;font-size:26px;font-weight:600;font-variant-numeric:tabular-nums;line-height:1.1}
+.tile span{font-size:12.5px;color:var(--ink-2)}
+section.view{display:none}
+section.view.on{display:block}
+section.view>h2{font-size:17px;margin:6px 0 4px}
+.lead{color:var(--ink-2);font-size:14px;margin:0 0 16px;max-width:70ch}
+</style>
+
+<div id="banner" class="banner" role="status">Ces données sont fictives, pour montrer le fonctionnement. Exécutez <code>build_kb.py</code>, puis chargez <code>kb/platform_data.json</code> avec le bouton en haut à droite (ou glissez le fichier sur la page).</div>
+
+<div class="tiles" id="tiles"></div>
+
+<!-- ============ CATALOGUE ============ -->
+<section class="view" id="v-catalogue">
+<style>
+.cat{display:grid;grid-template-columns:270px minmax(0,1fr);gap:24px;align-items:start}
+.filters{position:sticky;top:112px;display:flex;flex-direction:column;gap:14px;font-size:14px}
+.filters label.f{display:flex;flex-direction:column;gap:4px;font-size:12.5px;color:var(--ink-2)}
+.filters input[type=search],.filters select{padding:7px 9px;border:1px solid var(--line);border-radius:6px;background:var(--surface);width:100%;color:var(--ink)}
+.filters fieldset{border:0;padding:0;margin:0}
+.filters legend{font-size:12.5px;color:var(--ink-2);padding:0;margin-bottom:4px}
+.dtree{max-height:260px;overflow:auto;border:1px solid var(--line);border-radius:6px;padding:6px 8px}
+.dtree label{display:flex;gap:7px;align-items:center;padding:2px 0;cursor:pointer}
+.dtree .n{margin-left:auto;color:var(--ink-2);font-variant-numeric:tabular-nums;font-size:12.5px}
+.chk{display:flex;gap:7px;align-items:center;cursor:pointer}
+.resbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:10px}
+.resbar .count{font-size:14px;color:var(--ink-2)}
+.resbar .count b{color:var(--ink);font-variant-numeric:tabular-nums}
+.list{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.row{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);background:var(--surface);padding:12px 14px;cursor:pointer}
+.row:last-child{border-bottom:0}
+.row:hover{background:var(--surface-2)}
+.row h3{font-size:15px;font-weight:600;margin-bottom:3px}
+.meta{font-size:13px;color:var(--ink-2);display:flex;gap:6px 12px;flex-wrap:wrap}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:7px}
+.chip{font-size:12px;padding:2px 8px;border-radius:4px;background:var(--chip);color:var(--ink)}
+.chip.o{background:transparent;border:1px solid var(--line);color:var(--ink-2)}
+.empty{padding:40px 16px;text-align:center;color:var(--ink-2)}
+@media (max-width:820px){.cat{grid-template-columns:1fr}.filters{position:static}}
+</style>
+<div class="cat">
+  <aside class="filters" aria-label="Filtres">
+    <label class="f">Recherche (titre, résumé, auteur, mots-clés)<input type="search" id="f-q" placeholder="ex. fraude, ontologie, Angular"></label>
+    <fieldset><legend>Domaines (un rapport apparaît aussi dans les domaines parents)</legend><div class="dtree" id="f-dom"></div></fieldset>
+    <label class="f">Promotion<select id="f-promo"></select></label>
+    <label class="f">Langue<select id="f-lang"></select></label>
+    <label class="f">Organisation<select id="f-org"></select></label>
+    <label class="chk"><input type="checkbox" id="f-enc"> Encadrant connu</label>
+    <label class="chk"><input type="checkbox" id="f-pdf"> PDF disponible</label>
+    <button class="btn" id="f-reset" type="button">Réinitialiser les filtres</button>
+  </aside>
+  <div>
+    <div class="resbar">
+      <div class="count" id="res-count"></div>
+      <div style="display:flex;gap:8px;align-items:center">
+        <label for="f-sort" style="font-size:12.5px;color:var(--ink-2)">Trier par</label>
+        <select id="f-sort" class="btn"><option value="titre">Titre</option><option value="promo">Promotion (récente d'abord)</option><option value="org">Organisation</option><option value="auteur">Auteur</option></select>
+        <button class="btn" id="csv-btn" type="button">Copier en CSV</button>
+      </div>
+    </div>
+    <div class="list" id="list"></div>
+  </div>
+</div>
+</section>
+
+<!-- ============ DOMAINES ============ -->
+<section class="view" id="v-domaines">
+<style>
+.tree{list-style:none;margin:0;padding:0}
+.tree ul{list-style:none;margin:0 0 0 22px;padding:0 0 0 14px;border-left:1px solid var(--line)}
+.tree li{margin:2px 0}
+.node{display:flex;align-items:center;gap:10px;padding:6px 10px;border-radius:6px;text-decoration:none;color:var(--ink);cursor:pointer;border:0;background:none;width:100%;text-align:left}
+.node:hover{background:var(--surface-2)}
+.node .bar{height:6px;border-radius:3px;background:var(--series);opacity:.8;min-width:2px}
+.node .nm{min-width:190px;font-weight:500}
+.node .ct{font-variant-numeric:tabular-nums;color:var(--ink-2);font-size:13px;min-width:70px}
+.node .own{font-size:12px;color:var(--ink-2)}
+</style>
+<h2>Taxonomie des domaines</h2>
+<p class="lead">Arbre défini dans l'ontologie (<code>sousDomaineDe</code>, transitive). Le nombre indique les rapports du domaine et de ses sous-domaines. Cliquez sur un domaine pour filtrer le catalogue.</p>
+<div id="tree"></div>
+</section>
+
+<!-- ============ STATISTIQUES ============ -->
+<section class="view" id="v-statistiques">
+<style>
+.stat-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:8px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:28px 36px}
+.stat h3{font-size:14.5px;font-weight:600;margin-bottom:2px}
+.stat p{margin:0 0 10px;font-size:12.5px;color:var(--ink-2)}
+.hb{display:flex;flex-direction:column;gap:6px}
+.hb .r{display:grid;grid-template-columns:minmax(90px,38%) 1fr 34px;gap:10px;align-items:center;font-size:13px;border:0;background:none;padding:0;text-align:left;width:100%;cursor:default}
+.hb .r.click{cursor:pointer}
+.hb .lb{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hb .tr{height:16px}
+.hb .fill{height:100%;background:var(--series);border-radius:0 4px 4px 0;min-width:2px}
+.hb .r:hover .fill{filter:brightness(1.12)}
+.hb .v{text-align:right;font-variant-numeric:tabular-nums;color:var(--ink-2)}
+table.t{border-collapse:collapse;width:100%;font-size:13px}
+table.t th,table.t td{text-align:left;padding:5px 8px;border-bottom:1px solid var(--line)}
+table.t td:last-child,table.t th:last-child{text-align:right;font-variant-numeric:tabular-nums}
+#tip{position:fixed;z-index:50;pointer-events:none;background:var(--ink);color:var(--surface);font-size:12.5px;padding:5px 9px;border-radius:5px;display:none;max-width:280px}
+</style>
+<div class="stat-head">
+  <div><h2>Statistiques</h2><p class="lead" style="margin:0">Toutes les barres partent de zéro. Les domaines comptent les rapports du domaine et de ses sous-domaines.</p></div>
+  <label class="chk"><input type="checkbox" id="as-table"> Afficher en tableaux</label>
+</div>
+<div class="stats" id="stats"></div>
+</section>
+
+<!-- ============ RELATIONS ============ -->
+<section class="view" id="v-relations">
+<style>
+.graph{overflow-x:auto;border:1px solid var(--line);border-radius:8px;padding:8px;background:var(--surface)}
+.graph svg{display:block;margin:0 auto;min-width:640px}
+.graph text{fill:var(--ink);font-family:var(--font-body);font-size:12.5px}
+.graph .sub{fill:var(--ink-2);font-size:11.5px}
+.graph .edge{fill:none;stroke:var(--series);stroke-linecap:round;transition:opacity .15s}
+.graph .nd{cursor:pointer}
+.graph .nd rect{fill:var(--chip);stroke:var(--line)}
+.graph .nd:hover rect,.graph .nd.act rect{stroke:var(--series);stroke-width:2}
+</style>
+<h2>Organisations et domaines</h2>
+<p class="lead">À gauche, les organisations d'accueil les plus actives. À droite, les grands domaines de l'ontologie. L'épaisseur d'un trait est le nombre de rapports communs. Survolez ou touchez un nœud pour isoler ses liens.</p>
+<div class="graph" id="graph"></div>
+</section>
+
+<!-- ============ REQUÊTES ============ -->
+<section class="view" id="v-requetes">
+<style>
+.qs{display:grid;gap:16px}
+.q{border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.q header{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:10px 14px;background:var(--surface-2)}
+.q h3{font-size:14.5px;font-weight:600}
+.q header p{margin:2px 0 0;font-size:12.5px;color:var(--ink-2)}
+.q pre{margin:0;padding:12px 14px;overflow-x:auto;font:13px/1.55 var(--font-mono);tab-size:2}
+.tag{font-size:11.5px;padding:1px 7px;border-radius:4px;border:1px solid var(--series);color:var(--link);margin-left:6px;font-weight:500;white-space:nowrap}
+</style>
+<h2>Requêtes SPARQL</h2>
+<p class="lead">Ces requêtes interrogent <code>kb/pfe_kb.ttl</code>. Lancez-les avec <code>python build_kb.py --reason --queries queries.sparql</code>, ou collez-les dans l'onglet SPARQL de Protégé ou dans Apache Jena Fuseki. Celles marquées « inférence » ont besoin du raisonneur.</p>
+<div class="qs" id="qs"></div>
+</section>
+</main>
+
+<!-- ============ FICHE DÉTAIL ============ -->
+<div id="drawer" role="dialog" aria-modal="true" aria-labelledby="d-title" hidden>
+<style>
+#drawer{position:fixed;inset:0;z-index:40;display:flex;justify-content:flex-end;background:rgba(10,14,20,.45)}
+#drawer[hidden]{display:none}
+.panel{width:min(560px,100%);height:100%;overflow:auto;background:var(--surface);border-left:1px solid var(--line);padding:20px 22px 40px}
+.panel .x{float:right}
+.panel h2{font-size:19px;line-height:1.3;margin:4px 0 12px;clear:both}
+.panel dl{display:grid;grid-template-columns:130px 1fr;gap:8px 14px;margin:14px 0;font-size:14px}
+.panel dt{color:var(--ink-2)}
+.panel dd{margin:0}
+.panel .abs{font-size:14px;line-height:1.6;max-width:62ch}
+.id{font-family:var(--font-mono);font-size:12px;color:var(--ink-2)}
+</style>
+<div class="panel" id="panel"></div>
+</div>
+<div id="tip"></div>
+<div id="toast" style="position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--ink);color:var(--surface);padding:8px 14px;border-radius:6px;font-size:13px;display:none;z-index:60"></div>
+
+<script>
+"use strict";
+/* ---------- Données de démonstration (fictives) ---------- */
+const DEMO = {
+  domains: [
+    {id:"Dom_IA",label:"Intelligence artificielle",parent:null},
+    {id:"Dom_ML",label:"Machine Learning",parent:"Dom_IA"},
+    {id:"Dom_DL",label:"Deep Learning",parent:"Dom_ML"},
+    {id:"Dom_NLP",label:"Traitement du langage naturel",parent:"Dom_IA"},
+    {id:"Dom_Vision",label:"Vision par ordinateur",parent:"Dom_IA"},
+    {id:"Dom_DataScience",label:"Science des données",parent:null},
+    {id:"Dom_BI",label:"Business Intelligence",parent:"Dom_DataScience"},
+    {id:"Dom_GenieLogiciel",label:"Génie logiciel",parent:null},
+    {id:"Dom_Web",label:"Développement web",parent:"Dom_GenieLogiciel"},
+    {id:"Dom_Mobile",label:"Développement mobile",parent:"Dom_GenieLogiciel"},
+    {id:"Dom_DevOps",label:"DevOps",parent:"Dom_GenieLogiciel"},
+    {id:"Dom_Cloud",label:"Cloud computing",parent:null},
+    {id:"Dom_Securite",label:"Sécurité informatique",parent:null}
+  ],
+  reports: [
+    r("d01","Détection de fraude par apprentissage profond sur des sinistres automobiles","Étudiant 01","Orion Analytics","entreprise","French","2020",["Machine Learning","Deep Learning","Data Science"],["Dom_DL","Dom_DataScience"],"Modèle combinant données tabulaires et images de véhicules pour signaler les dossiers suspects.",[["Encadrant A","pédagogique"],["Encadrant B","externe"]],82),
+    r("d02","Outil d'inspection de la qualité des exigences par traitement du langage naturel","Étudiant 02","Kasbah Logiciels","entreprise","English","2021",["Nlp","Requirements","Angular","Agile"],["Dom_NLP","Dom_Web","Dom_GenieLogiciel"],"Analyse automatique d'exigences rédigées en anglais selon des règles de qualité.",[["Encadrant A","pédagogique"]],95),
+    r("d03","Plateforme SaaS de gestion interne pour hôtels","Étudiant 03","Atlas Cloud Services","entreprise","English","2021",["Saas","Devops","Ci/Cd","Firebase"],["Dom_Web","Dom_DevOps","Dom_Cloud"],"Application multi-établissements déployée avec intégration continue.",[],70),
+    r("d04","Tableau de bord décisionnel pour le suivi des ventes","Étudiant 04","Orion Analytics","entreprise","French","2022",["Power BI","Etl","Data Warehouse"],["Dom_BI"],"Entrepôt de données et rapports interactifs pour la direction commerciale.",[["Encadrant C","pédagogique"],["Encadrant D","externe"]],88),
+    r("d05","Classification d'images médicales par réseaux convolutifs","Étudiant 05","Institut Exemple de Recherche","établissement","French","2022",["Deep Learning","Computer Vision","Pytorch"],["Dom_DL","Dom_Vision"],"Comparaison de plusieurs architectures sur un jeu d'images anonymisées.",[["Encadrant C","pédagogique"]],104),
+    r("d06","Chatbot d'assistance client basé sur un modèle de langage","Étudiant 06","Kasbah Logiciels","entreprise","French","2023",["Llm","Chatbot","Rag"],["Dom_NLP"],"Assistant conversationnel branché sur la base documentaire de l'entreprise.",[["Encadrant A","pédagogique"],["Encadrant E","externe"]],76),
+    r("d07","Application mobile de suivi logistique","Étudiant 07","Transports Démo","entreprise","French","2022",["Flutter","Android","Api"],["Dom_Mobile","Dom_Web"],"Suivi de colis en temps réel avec notifications.",[],64),
+    r("d08","Supervision de la sécurité d'un réseau d'entreprise avec un SIEM","Étudiant 08","Sentinelle Réseaux","entreprise","French","2023",["Siem","Cybersecurity"],["Dom_Securite"],"Collecte de journaux, corrélation d'événements et alertes.",[["Encadrant F","pédagogique"]],91),
+    r("d09","Migration d'une infrastructure vers le cloud et automatisation","Étudiant 09","Atlas Cloud Services","entreprise","English","2023",["Aws","Terraform","Docker"],["Dom_Cloud","Dom_DevOps"],"Déploiement reproductible de l'infrastructure par code.",[["Encadrant G","externe"]],73),
+    r("d10","Prévision de la demande par séries temporelles","Étudiant 10","Orion Analytics","entreprise","French","2024",["Forecasting","Machine Learning","Spark"],["Dom_ML","Dom_DataScience"],"Comparaison de modèles statistiques et d'apprentissage pour la planification des stocks.",[["Encadrant C","pédagogique"]],85),
+    r("d11","Site web de gestion des stages et des soutenances","Étudiant 11","Université Exemple de Rabat","établissement","French","2024",["Django","React","Postgresql"],["Dom_Web"],"Gestion des affectations, des jurys et des plannings.",[["Encadrant F","pédagogique"],["Encadrant H","pédagogique"]],68),
+    r("d12","Analyse de sentiments sur des avis clients en arabe et en français","Étudiant 12","Kasbah Logiciels","entreprise","French","2024",["Nlp","Sentiment Analysis","Bert"],["Dom_NLP","Dom_DL"],"Corpus multilingue annoté et comparaison de modèles pré-entraînés.",[["Encadrant A","pédagogique"]],99),
+    r("d13","Détection d'objets pour le contrôle qualité en usine","Étudiant 13","Manufacture Démo","entreprise","English","2024",["Yolo","Opencv","Computer Vision"],["Dom_Vision"],"Identification de défauts sur une chaîne de production.",[],79),
+    r("d14","Mise en place d'une chaîne CI/CD et de tests automatisés","Étudiant 14","Sentinelle Réseaux","entreprise","French","2023",["Gitlab","Jenkins","Quality"],["Dom_DevOps","Dom_GenieLogiciel"],"Pipelines de build, de test et de déploiement.",[["Encadrant G","externe"]],58)
+  ]
+};
+function r(id,titre,auteur,org,otype,langue,promo,tags,dom,resume,encs,pages){
+  return {id,titre,auteur,organisations:[{nom:org,type:otype}],langue,promotion:promo,annee_cycle:"3",tags,
+    resume,url:"",pdf_url:pages?"#demo":"",nb_pages:pages,domaines_directs:dom,
+    encadrants:encs.map(e=>({nom:e[0],type:e[1]}))};
+}
+
+/* ---------- État ---------- */
+let DATA = null, BYDOM = {}, KIDS = {};
+const F = {q:"",doms:new Set(),promo:"",lang:"",org:"",enc:false,pdf:false,sort:"titre"};
+const $ = s => document.querySelector(s);
+const esc = s => String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const norm = s => String(s||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
+const nf = n => new Intl.NumberFormat("fr-FR").format(n);
+
+function setData(d, live, name){
+  const dom = d.domains||[];
+  BYDOM = Object.fromEntries(dom.map(x=>[x.id,x]));
+  KIDS = {};
+  dom.forEach(x=>{ if(x.parent){ (KIDS[x.parent]=KIDS[x.parent]||[]).push(x.id);} });
+  const anc = id => { const out=[]; let c=BYDOM[id]; while(c){ out.push(c.id); c = c.parent? BYDOM[c.parent]:null; } return out; };
+  d.reports.forEach(x=>{
+    if(!x.domaines){ x.domaines=[...new Set((x.domaines_directs||[]).flatMap(anc))]; }
+    x.organisations = x.organisations||[]; x.encadrants = x.encadrants||[]; x.tags = x.tags||[];
+    x._s = norm([x.titre,x.resume,x.auteur,x.tags.join(" "),x.organisations.map(o=>o.nom).join(" ")].join(" "));
+  });
+  DATA = {domains:dom, reports:d.reports};
+  Object.assign(F,{q:"",doms:new Set(),promo:"",lang:"",org:"",enc:false,pdf:false});
+  const pill=$("#src-pill");
+  pill.textContent = live ? "Données chargées : "+name : "Données de démonstration";
+  pill.className = "pill "+(live?"live":"demo");
+  $("#banner").style.display = live ? "none" : "";
+  buildFilters(); renderAll();
+}
+
+/* ---------- Filtres ---------- */
+function uniq(f){ return [...new Set(DATA.reports.flatMap(f).filter(Boolean))].sort((a,b)=>String(a).localeCompare(String(b),"fr")); }
+function opts(sel,label,values){ sel.innerHTML = `<option value="">${label}</option>`+values.map(v=>`<option>${esc(v)}</option>`).join(""); }
+function buildFilters(){
+  opts($("#f-promo"),"Toutes",uniq(x=>[x.promotion]).reverse());
+  opts($("#f-lang"),"Toutes",uniq(x=>[x.langue]));
+  opts($("#f-org"),"Toutes",uniq(x=>x.organisations.map(o=>o.nom)));
+  $("#f-q").value=""; $("#f-enc").checked=false; $("#f-pdf").checked=false;
+  const cnt = id => DATA.reports.filter(x=>x.domaines.includes(id)).length;
+  const roots = DATA.domains.filter(d=>!d.parent);
+  const lines = [];
+  const walk = (d,depth)=>{
+    lines.push(`<label style="padding-left:${depth*14}px"><input type="checkbox" value="${esc(d.id)}"> ${esc(d.label)}<span class="n">${cnt(d.id)}</span></label>`);
+    (KIDS[d.id]||[]).forEach(k=>walk(BYDOM[k],depth+1));
+  };
+  roots.forEach(d=>walk(d,0));
+  $("#f-dom").innerHTML = lines.join("");
+}
+function applyFilters(){
+  const q = norm(F.q).split(/\s+/).filter(Boolean);
+  return DATA.reports.filter(x=>
+    q.every(t=>x._s.includes(t)) &&
+    (!F.doms.size || [...F.doms].some(d=>x.domaines.includes(d))) &&
+    (!F.promo || x.promotion===F.promo) && (!F.lang || x.langue===F.lang) &&
+    (!F.org || x.organisations.some(o=>o.nom===F.org)) &&
+    (!F.enc || x.encadrants.length) && (!F.pdf || x.pdf_url)
+  ).sort((a,b)=>{
+    const k=F.sort;
+    if(k==="promo") return String(b.promotion).localeCompare(String(a.promotion)) || a.titre.localeCompare(b.titre,"fr");
+    if(k==="org") return (a.organisations[0]?.nom||"").localeCompare(b.organisations[0]?.nom||"","fr");
+    if(k==="auteur") return a.auteur.localeCompare(b.auteur,"fr");
+    return a.titre.localeCompare(b.titre,"fr");
+  });
+}
+
+/* ---------- Rendu : tuiles ---------- */
+function renderTiles(){
+  const R=DATA.reports, orgs=new Set(R.flatMap(x=>x.organisations.map(o=>o.nom)));
+  const withEnc=R.filter(x=>x.encadrants.length).length;
+  const roots=DATA.domains.filter(d=>!d.parent).length;
+  const t=[[R.length,"rapports"],[orgs.size,"organisations"],[DATA.domains.length,"domaines ("+roots+" principaux)"],
+           [new Set(R.map(x=>x.promotion).filter(Boolean)).size,"promotions"],
+           [R.length?Math.round(100*withEnc/R.length)+" %":"0 %","avec encadrant identifié"]];
+  $("#tiles").innerHTML=t.map(([n,l])=>`<div class="tile"><b>${typeof n==="number"?nf(n):n}</b><span>${l}</span></div>`).join("");
+}
+
+/* ---------- Rendu : catalogue ---------- */
+const topDom = id => { let c=BYDOM[id]; while(c&&c.parent) c=BYDOM[c.parent]; return c; };
+function renderList(){
+  const L=applyFilters();
+  $("#res-count").innerHTML=`<b>${nf(L.length)}</b> rapport${L.length>1?"s":""} sur ${nf(DATA.reports.length)}`;
+  if(!L.length){ $("#list").innerHTML=`<div class="empty">Aucun rapport ne correspond. Élargissez la recherche ou réinitialisez les filtres.</div>`; return; }
+  $("#list").innerHTML=L.map(x=>{
+    const doms=(x.domaines_directs&&x.domaines_directs.length?x.domaines_directs:x.domaines.filter(d=>!(KIDS[d]||[]).some(k=>x.domaines.includes(k)))).map(d=>BYDOM[d]?.label).filter(Boolean);
+    return `<button class="row" type="button" data-id="${esc(x.id)}">
+      <h3>${esc(x.titre)}</h3>
+      <div class="meta"><span>${esc(x.auteur||"Auteur inconnu")}</span><span>${esc(x.organisations.map(o=>o.nom).join(", ")||"Organisation inconnue")}</span><span>${esc(x.promotion||"")}</span><span>${esc(x.langue||"")}</span>${x.encadrants.length?`<span>${x.encadrants.length} encadrant${x.encadrants.length>1?"s":""}</span>`:""}</div>
+      <div class="chips">${doms.map(d=>`<span class="chip">${esc(d)}</span>`).join("")}${x.pdf_url?`<span class="chip o">PDF</span>`:""}</div></button>`;
+  }).join("");
+}
+function openDetail(id){
+  const x=DATA.reports.find(r=>r.id===id); if(!x) return;
+  const dl=(k,v)=>v?`<dt>${k}</dt><dd>${v}</dd>`:"";
+  const doms=x.domaines.map(d=>BYDOM[d]?.label).filter(Boolean);
+  $("#panel").innerHTML=`<button class="btn x" type="button" id="d-close">Fermer</button>
+    <div class="id">${esc(x.id)}</div>
+    <h2 id="d-title">${esc(x.titre)}</h2>
+    ${x.resume?`<p class="abs">${esc(x.resume)}</p>`:""}
+    <dl>
+      ${dl("Auteur",esc(x.auteur))}
+      ${dl("Organisation",x.organisations.map(o=>`${esc(o.nom)} <span class="pill">${esc(o.type)}</span>`).join("<br>"))}
+      ${dl("Encadrement",x.encadrants.length?x.encadrants.map(e=>`${esc(e.nom)} <span class="pill">${esc(e.type)}</span>`).join("<br>"):"Non identifié")}
+      ${dl("Promotion",esc(x.promotion))}${dl("Année du cycle",esc(x.annee_cycle))}${dl("Langue",esc(x.langue))}
+      ${dl("Pages",x.nb_pages?nf(x.nb_pages):"")}
+      ${dl("Domaines",doms.map(d=>`<span class="chip">${esc(d)}</span>`).join(" "))}
+      ${dl("Mots-clés",x.tags.map(t=>`<span class="chip o">${esc(t)}</span>`).join(" "))}
+      ${dl("Liens",[x.url?`<a href="${esc(x.url)}" target="_blank" rel="noopener">Fiche ESIHub</a>`:"",x.pdf_url&&x.pdf_url!=="#demo"?`<a href="${esc(x.pdf_url)}" target="_blank" rel="noopener">Rapport PDF</a>`:""].filter(Boolean).join(" · "))}
+    </dl>`;
+  $("#drawer").hidden=false; $("#d-close").focus();
+}
+function closeDetail(){ $("#drawer").hidden=true; }
+
+/* ---------- Rendu : domaines ---------- */
+function renderTree(){
+  const R=DATA.reports, max=Math.max(1,...DATA.domains.map(d=>R.filter(x=>x.domaines.includes(d.id)).length));
+  const li=d=>{
+    const total=R.filter(x=>x.domaines.includes(d.id)).length;
+    const own=R.filter(x=>(x.domaines_directs||[]).includes(d.id)).length;
+    const kids=(KIDS[d.id]||[]);
+    return `<li><button class="node" type="button" data-dom="${esc(d.id)}"><span class="nm">${esc(d.label)}</span><span class="ct">${total} rapport${total>1?"s":""}</span><span class="bar" style="width:${Math.round(220*total/max)}px"></span><span class="own">${own?own+" classé"+(own>1?"s":"")+" ici":""}</span></button>${kids.length?`<ul>${kids.map(k=>li(BYDOM[k])).join("")}</ul>`:""}</li>`;
+  };
+  $("#tree").innerHTML=`<ul class="tree">${DATA.domains.filter(d=>!d.parent).map(li).join("")}</ul>`;
+}
+
+/* ---------- Rendu : statistiques ---------- */
+function counts(items){ const m=new Map(); items.forEach(k=>k&&m.set(k,(m.get(k)||0)+1)); return [...m].map(([label,value])=>({label,value})).sort((a,b)=>b.value-a.value||a.label.localeCompare(b.label,"fr")); }
+function statBlock(title,sub,rows,click){
+  const max=Math.max(1,...rows.map(r=>r.value)), tbl=$("#as-table").checked;
+  const body = tbl
+    ? `<table class="t"><thead><tr><th>${esc(title)}</th><th>Rapports</th></tr></thead><tbody>${rows.map(r=>`<tr><td>${esc(r.label)}</td><td>${r.value}</td></tr>`).join("")}</tbody></table>`
+    : `<div class="hb">${rows.map(r=>`<button type="button" class="r${click?" click":""}" data-tip="${esc(r.label)} : ${r.value} rapport${r.value>1?"s":""}" ${click?`data-k="${esc(click)}" data-v="${esc(r.key||r.label)}"`:"tabindex=\"-1\""}><span class="lb" title="${esc(r.label)}">${esc(r.label)}</span><span class="tr"><span class="fill" style="display:block;width:${100*r.value/max}%"></span></span><span class="v">${r.value}</span></button>`).join("")}</div>`;
+  return `<div class="stat"><h3>${esc(title)}</h3><p>${esc(sub)}</p>${body}</div>`;
+}
+function renderStats(){
+  const R=DATA.reports;
+  const dom=DATA.domains.map(d=>({label:d.label,key:d.id,value:R.filter(x=>x.domaines.includes(d.id)).length})).filter(r=>r.value).sort((a,b)=>b.value-a.value);
+  const orgs=counts(R.flatMap(x=>x.organisations.map(o=>o.nom))).slice(0,10);
+  const promo=counts(R.map(x=>x.promotion)).sort((a,b)=>String(a.label).localeCompare(String(b.label)));
+  const tags=counts(R.flatMap(x=>x.tags)).slice(0,12);
+  const lang=counts(R.map(x=>x.langue));
+  const encs=counts(R.flatMap(x=>x.encadrants.map(e=>e.nom))).slice(0,10);
+  $("#stats").innerHTML=
+    statBlock("Rapports par domaine","Domaine et sous-domaines, trié par effectif",dom,"dom")+
+    statBlock("Organisations d'accueil","10 premières",orgs,"org")+
+    statBlock("Rapports par promotion","Ordre chronologique",promo,"promo")+
+    statBlock("Mots-clés les plus fréquents","12 premiers",tags,"")+
+    statBlock("Langue des rapports","",lang,"lang")+
+    (encs.length?statBlock("Encadrants les plus sollicités","10 premiers, d'après le texte des PDF",encs,""):"");
+}
+
+/* ---------- Rendu : relations (organisations x domaines principaux) ---------- */
+function renderGraph(){
+  const R=DATA.reports, roots=DATA.domains.filter(d=>!d.parent);
+  const orgCount=counts(R.flatMap(x=>x.organisations.map(o=>o.nom))).slice(0,10);
+  const orgs=orgCount.map(o=>o.label);
+  const doms=roots.map(d=>({id:d.id,label:d.label,n:R.filter(x=>x.domaines.includes(d.id)).length})).filter(d=>d.n).sort((a,b)=>b.n-a.n);
+  const edges=[]; let emax=1;
+  orgs.forEach((o,i)=>doms.forEach((d,j)=>{
+    const n=R.filter(x=>x.organisations.some(z=>z.nom===o)&&x.domaines.includes(d.id)).length;
+    if(n){ edges.push({i,j,n,o,d:d.label}); emax=Math.max(emax,n); }
+  }));
+  if(!orgs.length||!doms.length){ $("#graph").innerHTML=`<div class="empty">Pas assez de données pour tracer le graphe.</div>`; return; }
+  const W=900, rowH=34, H=Math.max(orgs.length,doms.length)*rowH+30, xl=250, xr=W-250, bw=230;
+  const yOf=(k,len)=>20+k*(H-40)/Math.max(1,len-1||1)+(len===1?(H-40)/2:0);
+  const yl=i=>orgs.length===1?H/2:20+i*(H-40)/(orgs.length-1), yr=j=>doms.length===1?H/2:20+j*(H-40)/(doms.length-1);
+  const paths=edges.map(e=>{const y1=yl(e.i),y2=yr(e.j),mx=(xl+xr)/2;
+    return `<path class="edge" data-o="${e.i}" data-d="${e.j}" d="M${xl} ${y1} C${mx} ${y1} ${mx} ${y2} ${xr} ${y2}" stroke-width="${(1.5+6.5*e.n/emax).toFixed(1)}" opacity=".35"><title>${esc(e.o)} → ${esc(e.d)} : ${e.n} rapport${e.n>1?"s":""}</title></path>`;}).join("");
+  const nl=orgs.map((o,i)=>`<g class="nd" data-side="o" data-i="${i}" tabindex="0"><rect x="${xl-bw}" y="${yl(i)-13}" width="${bw}" height="26" rx="5"/><text x="${xl-bw+10}" y="${yl(i)+4.5}">${esc(o.length>30?o.slice(0,29)+"…":o)}</text><text class="sub" x="${xl-10}" y="${yl(i)+4.5}" text-anchor="end">${orgCount[i].value}</text><title>${esc(o)}</title></g>`).join("");
+  const nr=doms.map((d,j)=>`<g class="nd" data-side="d" data-i="${j}" tabindex="0"><rect x="${xr}" y="${yr(j)-13}" width="${bw}" height="26" rx="5"/><text x="${xr+10}" y="${yr(j)+4.5}">${esc(d.label)}</text><text class="sub" x="${xr+bw-10}" y="${yr(j)+4.5}" text-anchor="end">${d.n}</text></g>`).join("");
+  $("#graph").innerHTML=`<svg viewBox="0 0 ${W} ${H}" width="${W}" role="img" aria-label="Liens entre organisations d'accueil et domaines principaux">${paths}${nl}${nr}</svg>`;
+}
+function focusGraph(side,i){
+  const svg=$("#graph svg"); if(!svg) return;
+  svg.querySelectorAll(".edge").forEach(p=>{ const hit = i===null || p.dataset[side]===String(i); p.setAttribute("opacity", i===null?".35":hit?".9":".06"); });
+  svg.querySelectorAll(".nd").forEach(g=>g.classList.toggle("act", i!==null && g.dataset.side===side && g.dataset.i===String(i)));
+}
+
+/* ---------- Requêtes SPARQL ---------- */
+const PFX = "PREFIX pfe: <http://esi.ma/ontologie/pfe#>\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\n";
+const QUERIES = [
+ ["Rapports par organisation d'accueil","GROUP BY, COUNT",false,"SELECT ?organisation (COUNT(?r) AS ?nb)\nWHERE {\n  ?r a pfe:RapportPFE ; pfe:realiseChez ?o .\n  ?o rdfs:label ?organisation .\n}\nGROUP BY ?organisation\nORDER BY DESC(?nb) ?organisation"],
+ ["Rapports par domaine, parents compris","Chaîne de propriétés et transitivité",true,"SELECT ?domaine (COUNT(DISTINCT ?r) AS ?nb)\nWHERE {\n  ?r a pfe:RapportPFE ; pfe:appartientAuDomaine ?d .\n  ?d rdfs:label ?domaine .\n}\nGROUP BY ?domaine\nORDER BY DESC(?nb)"],
+ ["Rapports de la classe définie RapportIA","Classe jamais déclarée, classée par le raisonneur",true,"SELECT ?titre\nWHERE { ?r a pfe:RapportIA ; pfe:titre ?titre . }\nORDER BY ?titre"],
+ ["Mots-clés les plus fréquents","Top 10",false,"SELECT ?motcle (COUNT(?r) AS ?nb)\nWHERE { ?r pfe:aPourMotCle ?m . ?m rdfs:label ?motcle . }\nGROUP BY ?motcle\nORDER BY DESC(?nb)\nLIMIT 10"],
+ ["Encadrants et rapports encadrés","Nécessite --encadrants",false,"SELECT ?encadrant (COUNT(?r) AS ?nb)\nWHERE { ?r pfe:encadrePar ?e . ?e pfe:nomComplet ?encadrant . }\nGROUP BY ?encadrant\nORDER BY DESC(?nb)"],
+ ["Rapports sans encadrant connu","FILTER NOT EXISTS",false,"SELECT ?titre\nWHERE {\n  ?r a pfe:RapportPFE ; pfe:titre ?titre .\n  FILTER NOT EXISTS { ?r pfe:encadrePar ?e }\n}\nORDER BY ?titre"],
+ ["Recherche plein texte","FILTER et REGEX sur titre et résumé",false,"SELECT ?titre\nWHERE {\n  ?r pfe:titre ?titre .\n  OPTIONAL { ?r pfe:resume ?res }\n  FILTER( REGEX(?titre, \"fraud|ontolog|nlp\", \"i\")\n       || REGEX(COALESCE(?res, \"\"), \"fraud|ontolog|nlp\", \"i\") )\n}"],
+ ["Un rapport NLP chez une organisation donnée ?","ASK",true,"ASK {\n  ?r pfe:appartientAuDomaine pfe:Dom_NLP ; pfe:realiseChez ?o .\n  ?o rdfs:label ?l .\n  FILTER CONTAINS(LCASE(?l), \"kasbah\")\n}"]
+];
+function renderQueries(){
+  $("#qs").innerHTML=QUERIES.map((q,i)=>`<article class="q"><header><div><h3>${esc(q[0])}${q[2]?'<span class="tag">inférence</span>':""}</h3><p>${esc(q[1])}</p></div><button class="btn" type="button" data-copy="${i}">Copier</button></header><pre>${esc(PFX+"\n"+q[3])}</pre></article>`).join("");
+}
+
+/* ---------- Divers : copie, info-bulle, CSV ---------- */
+function toast(t){ const e=$("#toast"); e.textContent=t; e.style.display="block"; clearTimeout(toast.h); toast.h=setTimeout(()=>e.style.display="none",1800); }
+async function copyText(t){
+  try{ await navigator.clipboard.writeText(t); toast("Copié dans le presse-papiers"); }
+  catch(e){ const ta=document.createElement("textarea"); ta.value=t; ta.style.cssText="position:fixed;left:0;top:0;width:1px;height:1px;opacity:0"; document.body.appendChild(ta); ta.select(); let ok=false; try{ok=document.execCommand("copy");}catch(_){} ta.remove(); toast(ok?"Copié dans le presse-papiers":"Copie refusée : sélectionnez le texte à la main"); }
+}
+function csvOf(L){
+  const q=s=>`"${String(s??"").replace(/"/g,'""')}"`;
+  const head=["titre","auteur","organisation","promotion","langue","domaines","mots_cles","encadrants","url","pdf"];
+  return [head.join(","),...L.map(x=>[x.titre,x.auteur,x.organisations.map(o=>o.nom).join("; "),x.promotion,x.langue,
+    x.domaines.map(d=>BYDOM[d]?.label).join("; "),x.tags.join("; "),x.encadrants.map(e=>e.nom).join("; "),x.url,x.pdf_url==="#demo"?"":x.pdf_url].map(q).join(","))].join("\n");
+}
+
+/* ---------- Navigation et événements ---------- */
+const TABS=["catalogue","domaines","statistiques","relations","requetes"];
+function route(){
+  const t=TABS.includes(location.hash.slice(1))?location.hash.slice(1):"catalogue";
+  TABS.forEach(n=>{ $("#v-"+n).classList.toggle("on",n===t); const a=document.querySelector(`[data-tab="${n}"]`); a.toggleAttribute("aria-current",n===t); if(n===t) a.setAttribute("aria-current","page"); else a.removeAttribute("aria-current"); });
+}
+function renderAll(){ renderTiles(); renderList(); renderTree(); renderStats(); renderGraph(); renderQueries(); syncDomChecks(); }
+function syncDomChecks(){ document.querySelectorAll("#f-dom input").forEach(c=>c.checked=F.doms.has(c.value)); $("#f-promo").value=F.promo; $("#f-lang").value=F.lang; $("#f-org").value=F.org; $("#f-q").value=F.q; }
+function goCatalogue(){ location.hash="catalogue"; renderList(); syncDomChecks(); }
+
+$("#f-q").addEventListener("input",e=>{F.q=e.target.value;renderList();});
+$("#f-promo").addEventListener("change",e=>{F.promo=e.target.value;renderList();});
+$("#f-lang").addEventListener("change",e=>{F.lang=e.target.value;renderList();});
+$("#f-org").addEventListener("change",e=>{F.org=e.target.value;renderList();});
+$("#f-enc").addEventListener("change",e=>{F.enc=e.target.checked;renderList();});
+$("#f-pdf").addEventListener("change",e=>{F.pdf=e.target.checked;renderList();});
+$("#f-sort").addEventListener("change",e=>{F.sort=e.target.value;renderList();});
+$("#f-dom").addEventListener("change",e=>{ if(e.target.checked) F.doms.add(e.target.value); else F.doms.delete(e.target.value); renderList(); });
+$("#f-reset").addEventListener("click",()=>{ Object.assign(F,{q:"",doms:new Set(),promo:"",lang:"",org:"",enc:false,pdf:false}); $("#f-enc").checked=false; $("#f-pdf").checked=false; syncDomChecks(); renderList(); });
+$("#csv-btn").addEventListener("click",()=>copyText(csvOf(applyFilters())));
+$("#list").addEventListener("click",e=>{ const b=e.target.closest(".row"); if(b) openDetail(b.dataset.id); });
+$("#drawer").addEventListener("click",e=>{ if(e.target.id==="drawer"||e.target.id==="d-close") closeDetail(); });
+document.addEventListener("keydown",e=>{ if(e.key==="Escape"&&!$("#drawer").hidden) closeDetail(); });
+$("#tree").addEventListener("click",e=>{ const b=e.target.closest("[data-dom]"); if(!b) return; F.doms=new Set([b.dataset.dom]); goCatalogue(); });
+$("#as-table").addEventListener("change",renderStats);
+$("#stats").addEventListener("click",e=>{
+  const b=e.target.closest("[data-k]"); if(!b) return; const k=b.dataset.k, v=b.dataset.v;
+  Object.assign(F,{q:"",doms:new Set(),promo:"",lang:"",org:"",enc:false,pdf:false});
+  if(k==="dom") F.doms.add(v); else if(k==="org") F.org=v; else if(k==="promo") F.promo=v; else if(k==="lang") F.lang=v;
+  goCatalogue();
+});
+const tip=$("#tip");
+document.addEventListener("mouseover",e=>{ const t=e.target.closest("[data-tip]"); if(!t){tip.style.display="none";return;} tip.textContent=t.dataset.tip; tip.style.display="block"; });
+document.addEventListener("mousemove",e=>{ if(tip.style.display==="block"){ tip.style.left=Math.min(e.clientX+14,innerWidth-tip.offsetWidth-8)+"px"; tip.style.top=(e.clientY+16)+"px"; } });
+$("#qs").addEventListener("click",e=>{ const b=e.target.closest("[data-copy]"); if(b){ const q=QUERIES[+b.dataset.copy]; copyText(PFX+"\n"+q[3]); } });
+$("#graph").addEventListener("mouseover",e=>{ const g=e.target.closest(".nd"); focusGraph(g?g.dataset.side:"o",g?+g.dataset.i:null); });
+$("#graph").addEventListener("mouseleave",()=>focusGraph("o",null));
+$("#graph").addEventListener("click",e=>{ const g=e.target.closest(".nd"); if(g) focusGraph(g.dataset.side,+g.dataset.i); });
+$("#graph").addEventListener("focusin",e=>{ const g=e.target.closest(".nd"); if(g) focusGraph(g.dataset.side,+g.dataset.i); });
+
+/* ---------- Chargement d'un fichier ---------- */
+function loadFile(file){
+  if(!file) return;
+  const fr=new FileReader();
+  fr.onload=()=>{
+    try{
+      const d=JSON.parse(fr.result);
+      if(!d||!Array.isArray(d.reports)||!Array.isArray(d.domains)) throw new Error("Le fichier doit contenir « reports » et « domains » (voir build_kb.py).");
+      setData(d,true,file.name);
+    }catch(err){
+      const b=$("#banner"); b.style.display=""; b.className="banner err"; b.textContent="Fichier refusé : "+err.message;
+    }
+  };
+  fr.readAsText(file,"utf-8");
+}
+$("#load-btn").addEventListener("click",()=>$("#file-in").click());
+$("#file-in").addEventListener("change",e=>loadFile(e.target.files[0]));
+addEventListener("dragover",e=>e.preventDefault());
+addEventListener("drop",e=>{ e.preventDefault(); loadFile(e.dataTransfer.files[0]); });
+addEventListener("hashchange",route);
+
+setData(DEMO,false);
+route();
+</script>
+</body>
+</html>

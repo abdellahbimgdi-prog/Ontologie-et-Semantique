@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}SPARQL{% endblock %}
+{% block content %}
+<h2 class="page">Requêtes SPARQL en direct</h2>
+<p class="lead">Interrogez le graphe RDF construit à partir de vos rapports. « Avec inférences » ajoute ce que le raisonneur OWL-RL déduit (domaines parents, <code>RapportIA</code>, propriétés inverses). Comparez les deux résultats pour montrer l'apport d'OWL.</p>
+<form class="sq" method="post" action="{{ url_for('sparql') }}">
+  <div class="ctl">
+    <label>Exemples :
+      <select id="preset" aria-label="Choisir une requête d'exemple">
+        {% for t, q in presets %}<option value="{{ loop.index0 }}">{{ t }}</option>{% endfor %}
+      </select></label>
+    <label class="chk"><input type="radio" name="graph" value="inf" {% if use_inf %}checked{% endif %}> Avec inférences ({{ n_inf }} triplets)</label>
+    <label class="chk"><input type="radio" name="graph" value="base" {% if not use_inf %}checked{% endif %}> Sans inférences ({{ n_base }} triplets)</label>
+  </div>
+  <textarea name="q" id="q" spellcheck="false" aria-label="Requête SPARQL">{{ q }}</textarea>
+  <div><button class="btn primary" type="submit">Exécuter</button></div>
+</form>
+
+{% if error %}<div class="err" style="margin-top:16px">{{ error }}</div>{% endif %}
+{% if result %}
+<div style="margin-top:16px">
+  {% if result.kind == 'select' %}
+    <p class="count"><b>{{ result.rows | length }}</b> ligne{{ 's' if result.rows | length > 1 }}{% if result.truncated %} (résultat tronqué à 500 lignes){% endif %}</p>
+    <div class="res"><table class="t"><thead><tr>{% for c in result.cols %}<th>{{ c }}</th>{% endfor %}</tr></thead>
+      <tbody>{% for row in result.rows %}<tr>{% for c in row %}<td>{{ c }}</td>{% endfor %}</tr>{% else %}<tr><td colspan="{{ result.cols | length or 1 }}">Aucun résultat.</td></tr>{% endfor %}</tbody></table></div>
+  {% elif result.kind == 'ask' %}
+    <div class="res"><div class="verdict">{{ 'Vrai' if result.value else 'Faux' }}</div></div>
+  {% else %}
+    <p class="count"><b>{{ result.n }}</b> triplets construits</p>
+    <div class="res"><pre>{{ result.ttl }}</pre></div>
+  {% endif %}
+</div>
+{% endif %}
+
+<script id="presets" type="application/json">{{ presets | tojson }}</script>
+<script>
+  (function () {
+    var P = JSON.parse(document.getElementById("presets").textContent);
+    var sel = document.getElementById("preset"), q = document.getElementById("q");
+    if (sel) sel.addEventListener("change", function () { q.value = P[+sel.value][1]; });
+  })();
+</script>
+{% endblock %}

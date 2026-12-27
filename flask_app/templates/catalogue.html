@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="cat">
+  <form class="filters" method="get" action="{{ url_for('catalogue') }}" aria-label="Filtres">
+    <label class="f">Recherche (titre, résumé, auteur, mots-clés)
+      <input type="search" name="q" value="{{ a.get('q','') }}" placeholder="ex. fraude, ontologie, Angular"></label>
+    <fieldset><legend>Domaines (un rapport apparaît aussi dans les domaines parents)</legend>
+      <div class="dtree">
+        {% for d in domtree %}
+        <label style="padding-left: {{ d.depth * 14 }}px"><input type="checkbox" name="dom" value="{{ d.id }}" {% if d.id in sel_doms %}checked{% endif %}> {{ d.label }}<span class="n">{{ d.n }}</span></label>
+        {% endfor %}
+      </div></fieldset>
+    <label class="f">Promotion
+      <select name="promo"><option value="">Toutes</option>{% for p in promos %}<option {% if a.get('promo') == p %}selected{% endif %}>{{ p }}</option>{% endfor %}</select></label>
+    <label class="f">Langue
+      <select name="lang"><option value="">Toutes</option>{% for l in langs %}<option {% if a.get('lang') == l %}selected{% endif %}>{{ l }}</option>{% endfor %}</select></label>
+    <label class="f">Organisation
+      <select name="org"><option value="">Toutes</option>{% for o in orgs %}<option {% if a.get('org') == o %}selected{% endif %}>{{ o }}</option>{% endfor %}</select></label>
+    <label class="chk"><input type="checkbox" name="enc" value="1" {% if a.get('enc') %}checked{% endif %}> Encadrant connu</label>
+    <label class="chk"><input type="checkbox" name="pdf" value="1" {% if a.get('pdf') %}checked{% endif %}> PDF disponible</label>
+    <label class="f">Trier par
+      <select name="sort">
+        {% for v, l in [('titre','Titre'),('promo','Promotion (récente d\'abord)'),('org','Organisation'),('auteur','Auteur')] %}
+        <option value="{{ v }}" {% if a.get('sort','titre') == v %}selected{% endif %}>{{ l }}</option>{% endfor %}
+      </select></label>
+    <div class="btns"><button class="btn primary" type="submit">Filtrer</button><a class="btn" href="{{ url_for('catalogue') }}">Réinitialiser</a></div>
+  </form>
+
+  <div>
+    <div class="resbar">
+      <div class="count"><b>{{ total }}</b> rapport{{ 's' if total > 1 }} sur {{ tiles[0][0] }}</div>
+      <a class="btn" href="{{ url_for('api_reports', **request.args.to_dict(flat=False)) }}">Exporter en JSON</a>
+    </div>
+    <div class="list">
+      {% for r in reports %}
+      <a class="row" href="{{ url_for('rapport', rid=r.id) }}">
+        <h3>{{ r.titre }}</h3>
+        <div class="meta"><span>{{ r.auteur or 'Auteur inconnu' }}</span>
+          <span>{{ r.organisations | map(attribute='nom') | join(', ') or 'Organisation inconnue' }}</span>
+          <span>{{ r.promotion }}</span><span>{{ r.langue }}</span>
+          {% if r.encadrants %}<span>{{ r.encadrants | length }} encadrant{{ 's' if r.encadrants | length > 1 }}</span>{% endif %}</div>
+        <div class="chips">
+          {% for d in (r.domaines_directs or r.domaines) %}<span class="chip">{{ dlabel(d) }}</span>{% endfor %}
+          {% if r.pdf_url %}<span class="chip o">PDF</span>{% endif %}
+        </div>
+      </a>
+      {% else %}
+      <div class="empty">Aucun rapport ne correspond. Élargissez la recherche ou réinitialisez les filtres.</div>
+      {% endfor %}
+    </div>
+    {% if pages > 1 %}
+    <div class="pager">
+      <a class="btn {{ 'off' if page <= 1 }}" href="{{ qs(page=page-1) }}">← Précédent</a>
+      <span>Page {{ page }} sur {{ pages }}</span>
+      <a class="btn {{ 'off' if page >= pages }}" href="{{ qs(page=page+1) }}">Suivant →</a>
+    </div>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

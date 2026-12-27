@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}{{ r.titre }}{% endblock %}
+{% block content %}
+<div class="fiche">
+  <a class="back" href="{{ url_for('catalogue') }}">← Retour au catalogue</a>
+  <div class="id" style="margin-top:12px">{{ r.id }}</div>
+  <h2>{{ r.titre }}</h2>
+  {% if r.resume %}<p class="abs">{{ r.resume }}</p>{% endif %}
+  <dl>
+    {% if r.auteur %}<dt>Auteur</dt><dd><a href="{{ url_for('catalogue', q=r.auteur) }}">{{ r.auteur }}</a></dd>{% endif %}
+    <dt>Organisation</dt>
+    <dd>{% for o in r.organisations %}<a href="{{ url_for('catalogue', org=o.nom) }}">{{ o.nom }}</a> <span class="pill">{{ o.type }}</span>{% if not loop.last %}<br>{% endif %}{% else %}Non renseignée{% endfor %}</dd>
+    <dt>Encadrement</dt>
+    <dd>{% for e in r.encadrants %}{{ e.nom }} <span class="pill">{{ e.type }}</span>{% if not loop.last %}<br>{% endif %}{% else %}Non identifié{% endfor %}</dd>
+    {% if r.promotion %}<dt>Promotion</dt><dd><a href="{{ url_for('catalogue', promo=r.promotion) }}">{{ r.promotion }}</a></dd>{% endif %}
+    {% if r.annee_cycle %}<dt>Année du cycle</dt><dd>{{ r.annee_cycle }}</dd>{% endif %}
+    {% if r.langue %}<dt>Langue</dt><dd>{{ r.langue }}</dd>{% endif %}
+    {% if r.nb_pages %}<dt>Pages</dt><dd>{{ r.nb_pages }}</dd>{% endif %}
+    <dt>Domaines</dt>
+    <dd class="chips" style="margin-top:0">{% for d in r.domaines %}<a class="chip" href="{{ url_for('catalogue', dom=d) }}">{{ dlabel(d) }}</a>{% else %}Aucun domaine reconnu{% endfor %}</dd>
+    <dt>Mots-clés</dt>
+    <dd class="chips" style="margin-top:0">{% for t in r.tags %}<span class="chip o">{{ t }}</span>{% endfor %}</dd>
+    <dt>Liens</dt>
+    <dd>{% if r.url %}<a href="{{ r.url }}" target="_blank" rel="noopener">Fiche ESIHub</a>{% endif %}
+        {% if r.url and r.pdf_url %} · {% endif %}
+        {% if r.pdf_url %}<a href="{{ r.pdf_url }}" target="_blank" rel="noopener">Rapport PDF</a>{% endif %}
+        {% if not r.url and not r.pdf_url %}Aucun{% endif %}</dd>
+  </dl>
+
+  <h3 style="margin:28px 0 6px;font-size:15px">Description RDF de ce rapport</h3>
+  <p class="lead" style="margin-bottom:8px">Triplets du graphe avant raisonnement. Les domaines parents et la classe <code>RapportIA</code> n'y figurent pas : ils sont inférés par OWL.</p>
+  <div class="res"><table class="t"><thead><tr><th>Propriété</th><th>Valeur</th></tr></thead>
+    <tbody>{% for p, o in triples %}<tr><td class="mono">{{ p }}</td><td class="mono">{{ o }}</td></tr>{% endfor %}</tbody></table></div>
+</div>
+{% endblock %}

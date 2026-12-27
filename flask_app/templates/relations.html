@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}Relations{% endblock %}
+{% block content %}
+<h2 class="page">Organisations et domaines</h2>
+<p class="lead">À gauche, les organisations d'accueil les plus actives. À droite, les grands domaines de l'ontologie. L'épaisseur d'un trait est le nombre de rapports communs. Survolez ou touchez un nœud pour isoler ses liens.</p>
+<div class="graph" id="graph"></div>
+<script id="gdata" type="application/json">{{ graph | tojson }}</script>
+<script src="{{ url_for('static', filename='graph.js') }}"></script>
+{% endblock %}

@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Domaines{% endblock %}
+{% macro branch(d) %}
+<li>
+  <a class="node" href="{{ url_for('catalogue', dom=d.id) }}">
+    <span class="nm">{{ d.label }}</span>
+    <span class="ct">{{ d.total }} rapport{{ 's' if d.total > 1 }}</span>
+    <span class="bar" style="width: {{ (220 * d.total / mx) | round | int }}px"></span>
+    <span class="own">{% if d.own %}{{ d.own }} classé{{ 's' if d.own > 1 }} ici{% endif %}</span>
+  </a>
+  {% if d.children %}<ul>{% for c in d.children %}{{ branch(c) }}{% endfor %}</ul>{% endif %}
+</li>
+{% endmacro %}
+{% block content %}
+<h2 class="page">Taxonomie des domaines</h2>
+<p class="lead">Arbre défini dans l'ontologie (<code>sousDomaineDe</code>, transitive). Le nombre indique les rapports du domaine et de ses sous-domaines. Cliquez sur un domaine pour filtrer le catalogue.</p>
+<ul class="tree">{% for d in tree %}{{ branch(d) }}{% endfor %}</ul>
+{% endblock %}

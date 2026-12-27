@@ -1,0 +1,231 @@
+[
+ {
+  "id": "d01",
+  "titre": "Détection de fraude par apprentissage profond sur des sinistres automobiles",
+  "auteur": "Étudiant 01",
+  "organisation": "Orion Analytics",
+  "langue": "French",
+  "promotion": "2020",
+  "annee_cycle": "3",
+  "tags": [
+   "Machine Learning",
+   "Deep Learning",
+   "Data Science"
+  ],
+  "resume": "Modèle combinant données tabulaires et images de véhicules.",
+  "url": "",
+  "pdf_url": "",
+  "pdf_nb_pages": 82,
+  "texte_fichier": ""
+ },
+ {
+  "id": "d02",
+  "titre": "Outil d'inspection de la qualité des exigences par traitement du langage naturel",
+  "auteur": "Étudiant 02",
+  "organisation": "Kasbah Logiciels",
+  "langue": "English",
+  "promotion": "2021",
+  "annee_cycle": "3",
+  "tags": [
+   "Nlp",
+   "Requirements",
+   "Angular",
+   "Agile"
+  ],
+  "resume": "Analyse automatique d'exigences rédigées en anglais.",
+  "url": "",
+  "pdf_url": "",
+  "pdf_nb_pages": 95,
+  "texte_fichier": ""
+ },
+ {
+  "id": "d03",
+  "titre": "Plateforme SaaS de gestion interne pour hôtels",
+  "auteur": "Étudiant 03",
+  "organisation": "Atlas Cloud Services",
+  "langue": "English",
+  "promotion": "2021",
+  "annee_cycle": "3",
+  "tags": [
+   "Saas",
+   "Devops",
+   "Ci/Cd",
+   "Firebase"
+  ],
+  "resume": "Application multi-établissements avec intégration continue.",
+  "url": "",
+  "pdf_url": "",
+  "pdf_nb_pages": 70,
+  "texte_fichier": ""
+ },
+ {
+  "id": "d04",
+  "titre": "Tableau de bord décisionnel pour le suivi des ventes",
+  "auteur": "Étudiant 04",
+  "organisation": "Orion Analytics",
+  "langue": "French",
+  "promotion": "2022",
+  "annee_cycle": "3",
+  "tags": [
+   "Power BI",
+   "Etl",
+   "Data Warehouse"
+  ],
+  "resume": "Entrepôt de données et rapports interactifs.",
+  "url": "",
+  "pdf_url": "",
+  "pdf_nb_pages": 88,
+  "texte_fichier": ""
+ },
+ {
+  "id": "d05",
+  "titre": "Classification d'images médicales par réseaux convolutifs",
+  "auteur": "Étudiant 05",
+  "organisation": "Institut Exemple de Recherche",
+  "langue": "French",
+  "promotion": "2022",
+  "annee_cycle": "3",
+  "tags": [
+   "Deep Learning",
+   "Computer Vision",
+   "Pytorch"
+  ],
+  "resume": "Comparaison d'architectures sur des images anonymisées.",
+  "url": "",
+  "pdf_url": "",
+  "pdf_nb_pages": 104,
+  "texte_fichier": ""
+ },
+ {
+  "id": "d06",
+  "titre": "Chatbot d'assistance client basé sur un modèle de langage",
+  "auteur": "Étudiant 06",
+  "organisation": "Kasbah Logiciels",
+  "langue": "French",
+  "promotion": "2023",
+  "annee_cycle": "3",
+  "tags": [
+   "Llm",
+   "Chatbot",
+   "Rag"
+  ],
+  "resume": "Assistant branché sur la base documentaire.",
+  "url": "",
+  "pdf_url": "",
+  "pdf_nb_pages": 76,
+  "texte_fichier": ""
+ },
+ {
+  "id": "d07",
+  "titre": "Application mobile de suivi logistique",
+  "auteur": "Étudiant 07",
+  "organisation": "Transports Démo",
+  "langue": "French",
+  "promotion": "2022",
+  "annee_cycle": "3",
+  "tags": [
+   "Flutter",
+   "Android",
+   "Api"
+  ],
+  "resume": "Suivi de colis en temps réel.",
+  "url": "",
+  "pdf_url": "",
+  "pdf_nb_pages": 64,
+  "texte_fichier": ""
+ },
+ {
+  "id": "d08",
+  "titre": "Supervision de la sécurité d'un réseau d'entreprise avec un SIEM",
+  "auteur": "Étudiant 08",
+  "organisation": "Sentinelle Réseaux",
+  "langue": "French",
+  "promotion": "2023",
+  "annee_cycle": "3",
+  "tags": [
+   "Siem",
+   "Cybersecurity"
+  ],
+  "resume": "Collecte de journaux et corrélation d'événements.",
+  "url": "",
+  "pdf_url": "",
+  "pdf_nb_pages": 91,
+  "texte_fichier": ""
+ },
+ {
+  "id": "d09",
+  "titre": "Migration d'une infrastructure vers le cloud et automatisation",
+  "auteur": "Étudiant 09",
+  "organisation": "Atlas Cloud Services",
+  "langue": "English",
+  "promotion": "2023",
+  "annee_cycle": "3",
+  "tags": [
+   "Aws",
+   "Terraform",
+   "Docker"
+  ],
+  "resume": "Déploiement reproductible de l'infrastructure.",
+  "url": "",
+  "pdf_url": "",
+  "pdf_nb_pages": 73,
+  "texte_fichier": ""
+ },
+ {
+  "id": "d10",
+  "titre": "Prévision de la demande par séries temporelles",
+  "auteur": "Étudiant 10",
+  "organisation": "Orion Analytics",
+  "langue": "French",
+  "promotion": "2024",
+  "annee_cycle": "3",
+  "tags": [
+   "Forecasting",
+   "Machine Learning",
+   "Spark"
+  ],
+  "resume": "Modèles statistiques et d'apprentissage pour les stocks.",
+  "url": "",
+  "pdf_url": "",
+  "pdf_nb_pages": 85,
+  "texte_fichier": ""
+ },
+ {
+  "id": "d11",
+  "titre": "Site web de gestion des stages et des soutenances",
+  "auteur": "Étudiant 11",
+  "organisation": "Université Exemple de Rabat",
+  "langue": "French",
+  "promotion": "2024",
+  "annee_cycle": "3",
+  "tags": [
+   "Django",
+   "React",
+   "Postgresql"
+  ],
+  "resume": "Gestion des affectations, jurys et plannings.",
+  "url": "",
+  "pdf_url": "",
+  "pdf_nb_pages": 68,
+  "texte_fichier": ""
+ },
+ {
+  "id": "d12",
+  "titre": "Analyse de sentiments sur des avis clients en arabe et en français",
+  "auteur": "Étudiant 12",
+  "organisation": "Kasbah Logiciels",
+  "langue": "French",
+  "promotion": "2024",
+  "annee_cycle": "3",
+  "tags": [
+   "Nlp",
+   "Sentiment Analysis",
+   "Bert"
+  ],
+  "resume": "Corpus multilingue et modèles pré-entraînés.",
+  "url": "",
+  "pdf_url": "",
+  "pdf_nb_pages": 99,
+  "texte_fichier": ""
+ }
+]

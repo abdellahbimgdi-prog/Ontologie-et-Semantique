@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Statistiques{% endblock %}
+{% block content %}
+<div class="resbar">
+  <div><h2 class="page">Statistiques</h2><p class="lead" style="margin:0">Toutes les barres partent de zéro. Les domaines comptent les rapports du domaine et de ses sous-domaines.</p></div>
+  {% if table %}<a class="btn" href="{{ url_for('statistiques') }}">Afficher en barres</a>
+  {% else %}<a class="btn" href="{{ url_for('statistiques', tableau=1) }}">Afficher en tableaux</a>{% endif %}
+</div>
+<div class="stats">
+  {% for b in blocks %}
+  <div class="stat">
+    <h3>{{ b.title }}</h3><p>{{ b.sub }}</p>
+    {% if table %}
+    <table class="t"><thead><tr><th>{{ b.title }}</th><th class="num">Rapports</th></tr></thead>
+      <tbody>{% for r in b.rows %}<tr><td>{{ r.label }}</td><td class="num">{{ r.value }}</td></tr>{% endfor %}</tbody></table>
+    {% else %}
+    <div class="hb">
+      {% for r in b.rows %}
+        {% if r.filter %}
+        <a class="r" href="{{ url_for('catalogue', **{r.filter: (r.fval or r.label)}) }}" title="{{ r.label }} : {{ r.value }}">
+        {% else %}<div class="r" title="{{ r.label }} : {{ r.value }}">{% endif %}
+          <span class="lb">{{ r.label }}</span><span class="tr"><span class="fill" style="width: {{ r.pct }}%"></span></span><span class="v">{{ r.value }}</span>
+        {% if r.filter %}</a>{% else %}</div>{% endif %}
+      {% endfor %}
+    </div>
+    {% endif %}
+  </div>
+  {% endfor %}
+</div>
+{% endblock %}
